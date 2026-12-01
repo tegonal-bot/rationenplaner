@@ -9,11 +9,9 @@ content and the page labels stay German (ADR-001 permits German for UX flows).
   and the subtitle in the viewer. The first file (sorted by name) is the overview.
 - `definitionen.md` – content of the tab «Definitionen» (the second tab, after the overview).
 - `spaeter.md` – content of the tab «Später» (after the flows): items that moved to the end or are noted for later.
-- `aenderungen.md` – content of the tab «Änderungen» (after «Später»): changes since the kick-off on
-  11.11.2026, newest first.
 
-The three Markdown files use simple Markdown only: `## Section`, `- Item`, `**bold**`. In `definitionen.md`,
-`[? Question]` becomes a numbered «?» and appears in the tab «Offene Fragen». The other two files show it as a
+The two Markdown files use simple Markdown only: `## Section`, `- Item`, `**bold**`. In `definitionen.md`,
+`[? Question]` becomes a numbered «?» and appears in the tab «Offene Fragen». `spaeter.md` shows it as a
 plain «?».
 
 ## Special comments in a diagram

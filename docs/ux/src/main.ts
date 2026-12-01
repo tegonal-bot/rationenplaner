@@ -44,7 +44,6 @@ const pages = [
     : null,
   ...flows.map(diagramPage),
   markdownPage('spaeter.md', 'spaeter', 'Später'),
-  markdownPage('aenderungen.md', 'aenderungen', 'Änderungen'),
   questionsPage(index),
 ].filter((p): p is Page => p !== null)
 

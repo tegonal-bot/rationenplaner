@@ -30,11 +30,9 @@ scratch; `./install.sh --help` explains them.
 ## Change a flow
 
 1. Run `yarn dev`.
-2. Edit a diagram in `content/diagrams/*.mmd`, or a text page in `content/`: `definitionen.md`, `spaeter.md` or
-   `aenderungen.md`.
-3. Record the change in `content/aenderungen.md`, newest entry first.
-4. Run `yarn build`.
-5. Commit the content files and `dist/index.html` together.
+2. Edit a diagram in `content/diagrams/*.mmd`, or a text page in `content/`: `definitionen.md` or `spaeter.md`.
+3. Run `yarn build`.
+4. Commit the content files and `dist/index.html` together.
 
 The special comments in the diagrams (`%% title:`, `%% frage:`, `%% spaeter:` â€¦) are described in
 [diagram-syntax.md](diagram-syntax.md).
@@ -50,6 +48,6 @@ The special comments in the diagrams (`%% title:`, `%% frage:`, `%% spaeter:` â€
 ## Related documents
 
 - [Business decision records](../requirements/business-decision-records.md): the numbered decisions that
-  `aenderungen.md` refers to. Decisions 18 and 19 are [obsolete](../requirements/obsolete-bdrs.md).
+  the flows refer to. Decisions 18 and 19 are [obsolete](../requirements/obsolete-bdrs.md).
 - [Architecture documentation](../architecture/architecture.md), with the
   [glossary](../architecture/12-glossary/glossary.md).
