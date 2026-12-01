@@ -1,14 +1,12 @@
 <!-- for main -->
 
-[![Download](https://img.shields.io/badge/Download-v0.1.0-%23007ec6)](https://github.com/fibl/rationenplaner/releases/tag/v0.1.0)
 [![EUPL 1.2](https://img.shields.io/badge/%E2%9A%96-EUPL%201.2-%230b45a6)](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12 "License")
-[![Quality Assurance](https://github.com/fibl/rationenplaner/actions/workflows/quality-assurance.yml/badge.svg?event=push&branch=main)](https://github.com/fibl/rationenplaner/actions/workflows/quality-assurance.yml?query=branch%3Amain)
-[![Newcomers Welcome](https://img.shields.io/badge/%F0%9F%91%8B-Newcomers%20Welcome-blueviolet)](https://github.com/fibl/rationenplaner/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22 "Ask in discussions for help")
+[![Quality Assurance](https://github.com/tegonal/rationenplaner/actions/workflows/quality-assurance.yml/badge.svg?event=push&branch=main)](https://github.com/tegonal/rationenplaner/actions/workflows/quality-assurance.yml?query=branch%3Amain)
+[![Newcomers Welcome](https://img.shields.io/badge/%F0%9F%91%8B-Newcomers%20Welcome-blueviolet)](https://github.com/tegonal/rationenplaner/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22 "Ask in discussions for help")
 
 <!-- for main end -->
 <!-- for release -->
 <!--
-[![Download](https://img.shields.io/badge/Download-v0.1.0-%23007ec6)](https://github.com/fibl/rationenplaner/releases/tag/v0.1.0)
 [![EUPL 1.2](https://img.shields.io/badge/%E2%9A%96-EUPL%201.2-%230b45a6)](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12 "License")
 [![Newcomers Welcome](https://img.shields.io/badge/%F0%9F%91%8B-Newcomers%20Welcome-blueviolet)](https://github.com/fibl/rationenplaner/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22 "Ask in discussions for help")
 -->
@@ -16,7 +14,7 @@
 
 # Rationenplaner
 
-A static website that helps farmers to put together and optimise recipes with good nutritional values for pig feed, 
+A static website that helps farmers to put together and optimise recipes with good nutritional values for pig feed,
 and to calculate supplementary feed.
 
 ---
@@ -36,7 +34,16 @@ version: [README of v0.1.0](https://github.com/fibl/rationenplaner/tree/main/REA
 
 # Installation
 
-You can navigate to `domain needs to be defined by FiBL` to access the web-app, no installation required.
+<!-- for main -->
+You can navigate to <https://tegonal.github.io/rationenplaner> to access the latest test version of the web-app,
+no installation required.
+<!-- for main end -->
+<!-- for release -->
+<!--
+You can navigate to <domain needs to be defined by FiBL> to access the latest version of the web-app, 
+no installation required.
+-->
+<!-- for release end -->
 
 # Technical Documentation
 
@@ -65,4 +72,5 @@ for further suggestions and guidelines.
 
 # License
 
-Rationenplaner is licensed under [European Union Public Licence v. 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12)
+Rationenplaner is licensed
+under [European Union Public Licence v. 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12)
