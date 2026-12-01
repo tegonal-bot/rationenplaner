@@ -8,7 +8,7 @@ flowchart TD
 
     inEigene["Eingabe: Name und Laboranalyse (nur Trockensubstanz oder fünf Rohnährstoffe; bezogen auf TS oder Frischsubstanz; Komponente als Referenz) oder Kopie einer Komponente; später auch Futteretikette"]:::input
 
-    inRezept["Eingabe: Name (optional), Tierprofil, Lebendgewicht; Komponenten aus beiden Listen, je Menge in kg; optional gewünschte Gesamtmenge; Aminosäuren-Niveau nur in der Expertenansicht"]:::input
+    inRezept["Eingabe: Name (optional), Tierprofil, Lebendgewicht; Komponenten aus beiden Listen, je Menge in kg; Aminosäuren-Niveau nur in der Expertenansicht"]:::input
     subgraph gespeichert ["Im Browser gespeichert"]
         komponenten["Liste «Komponenten»"]:::saved
         eigene["Liste «Eigene Komponenten», fehlende Werte schätzt die App"]:::saved
@@ -19,7 +19,7 @@ flowchart TD
 
     naehrwerte["Nährwerte mit Bewertung: zu tief, ok, zu hoch"]:::out
     kosten["Kosten pro 100 kg und pro Mischung, wenn Preise erfasst"]:::out
-    mischliste["Mischliste zum Drucken (Druckansicht A4 im neuen Tab): kg und % pro Komponente, Gesamtmenge"]:::out
+    mischliste["Rezept zubereiten: kg und % pro Komponente für eine Zielmenge, nicht gespeichert; Druckansicht A4 im neuen Tab"]:::out
 
     inOpt["Eingabe Optimieren: Auswahl aus beiden Listen, Min und Max je Komponente"]:::input
     vorschlag["Optimierte Mengen"]:::out

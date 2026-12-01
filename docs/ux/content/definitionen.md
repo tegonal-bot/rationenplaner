@@ -17,7 +17,8 @@
 - **Komponente:** Futtermittel aus dem Katalog «Komponenten» (rund 300, Daten aus dem Excel), mit Name; lässt sich in «Eigene Komponenten» kopieren und anpassen.
 - **Eigene Komponente:** Futtermittel, das der Betrieb selbst erfasst, aus einer Laboranalyse (nur Trockensubstanz oder fünf Rohnährstoffe, bezogen auf TS oder Frischsubstanz), als Kopie einer Komponente oder (später) aus einer Futteretikette. Fehlende Werte übernimmt oder schätzt die App, ohne sie als geschätzt auszuweisen.
 - **Tierprofil:** gehört zu den Stammdaten, je mit Gewichtsbereich und Aminosäuren-Niveau. Die App zeigt die Profile so an, wie sie in den Stammdaten stehen; FiBL kann sie dort ändern und weitere ergänzen. Bisher vorgesehen sind vier Standardprofile: Ferkel 8 bis 40 kg, Masttiere 8 bis 120 kg, trächtige Sauen und laktierende Sauen je 80 bis 300 kg. Liegt das Lebendgewicht ausserhalb des Bereichs, zeigt die App einen Fehler, und man korrigiert das Gewicht oder wählt ein passenderes Profil.
-- **Rezept:** Mischung aus Komponenten mit Mengen in kg (der Anteil in % steht daneben), für ein Tierprofil. Der Name ist optional; ohne Namen bildet die App ihn laufend aus Tierprofil, Gewicht und Datum der letzten Änderung. Die Gesamtmenge ergibt sich aus den kg; gibt man eine gewünschte Gesamtmenge ein, rechnet die App alle kg im gleichen Verhältnis um. Liegt eine von Hand eingegebene Komponente über der Limite, die auch die Optimierung verwendet, zeigt die App eine Warnung.
+- **Rezept:** Mischung aus Komponenten mit Mengen in kg (der Anteil in % steht daneben), für ein Tierprofil. Der Name ist optional; ohne Namen bildet die App ihn laufend aus Tierprofil, Gewicht und Datum der letzten Änderung. Die Gesamtmenge ergibt sich aus den kg. Liegt eine von Hand eingegebene Komponente über der Limite, die auch die Optimierung verwendet, zeigt die App eine Warnung.
+- **Rezept zubereiten:** Dialog, der ein Rezept auf eine Zielmenge in kg umrechnet, z.B. für den Mischwagen. Die Zielmenge beginnt mit der Gesamtmenge des Rezepts; ändert man sie, rechnet die App die kg aller Komponenten sofort im gleichen Verhältnis um. Die App ändert das Rezept nicht und speichert nichts. Der Dialog öffnet sich auf der Startseite, im Rezept und vor dem Drucken.
 - **Variante:** Kopie eines Rezepts mit anderen Komponenten oder Mengen.
 - **Ergänzungsfutter:** berechnetes Nährstoffprofil, das eine eigene Mischung ergänzt und bei einer Futtermühle bestellt wird; kommt nur per Klick in «Eigene Komponenten».
 - **«Favorit»:** optionale Markierung einer Komponente; dient als Filter «Nur Favoriten», die App prüft nichts.
@@ -27,7 +28,7 @@
 - **Frischsubstanz:** das Futter, wie es gemischt und verfüttert wird, mit Wasser. Die App zeigt alle Werte in Frischsubstanz; die Expertenansicht zeigt daneben den Wert bei 88 % TS als Referenz.
 - **Später:** ans Ende verschoben, grau markiert; siehe Reiter «Später».
 - **Warnung:** man kann weiterarbeiten. **Fehler:** muss korrigiert werden.
-- **Drucken:** Die App erzeugt keine PDF-Dateien. «Drucken» öffnet einen neuen Tab mit einer schlichten Druckansicht der Daten, z.B. Rezept mit Mischliste oder Profil des Ergänzungsfutters: A4, Standardschrift, gut lesbare Typografie. Gedruckt wird über den Browser.
+- **Drucken:** Die App erzeugt keine PDF-Dateien. «Drucken» öffnet einen neuen Tab mit einer schlichten Druckansicht der Daten, z.B. das Rezept mit den Mengen für die Zielmenge aus «Rezept zubereiten» oder Profil des Ergänzungsfutters: A4, Standardschrift, gut lesbare Typografie. Gedruckt wird über den Browser.
 
 ## Abkürzungen (wie im Excel)
 - **Rohnährstoffe** (g/kg): **TS** Trockensubstanz · **RA** Rohasche · **RP** Rohprotein · **RL** Rohfett (Rohlipide) · **RF** Rohfaser · **NfE** stickstofffreie Extraktstoffe

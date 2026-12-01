@@ -2,7 +2,7 @@
 %% desc: Keine Benutzerkonten: Daten bleiben im Browser und wandern per Export/Import auf andere Geräte. Beim ersten Besuch zeigt die App eine kurze Einführung. Die App ist mehrsprachig.
 flowchart TD
     start([Öffnet die App]) --> daten{Daten im Browser?}
-    daten -->|"Ja"| home["App zeigt Startseite: Rezepte mit Änderungsdatum, «Komponenten», «Eigene Komponenten»"]
+    daten -->|"Ja"| home["App zeigt Startseite: Rezepte mit Änderungsdatum, «Rezept zubereiten», «Komponenten», «Eigene Komponenten»"]
     daten -->|"Nein, erster Besuch"| einfuehrung["App zeigt eine Einführung in wenigen Folien: was die App kann, wie sie funktioniert, wen man bei Fragen kontaktiert"]
     einfuehrung -->|"Blättert durch oder schliesst die Einführung"| leer[App zeigt leere Startseite]
     leer --> hinweis["Warnung: Daten bleiben nur in diesem Browser, regelmässig exportieren"]:::warn
@@ -17,7 +17,7 @@ flowchart TD
     home -->|"Wählt einen Bereich"| zuRezept
     subgraph bereiche ["Bereiche der App"]
         direction TB
-        zuRezept[[Rezept erstellen und bewerten]] ~~~ zuKomp[[Komponenten und Favoriten]] ~~~ zuEigene[[Eigene Komponente erfassen]]
+        zuRezept[[Rezept erstellen und bewerten]] ~~~ zuZubereiten[[Rezept zubereiten]] ~~~ zuKomp[[Komponenten und Favoriten]] ~~~ zuEigene[[Eigene Komponente erfassen]]
     end
     home --> exp["Klickt «Exportieren»"]
     exp --> datei([App lädt Datei herunter])
