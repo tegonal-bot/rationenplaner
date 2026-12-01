@@ -31,6 +31,7 @@
 
 ## Abkürzungen (wie im Excel)
 - **Rohnährstoffe** (g/kg): **TS** Trockensubstanz · **RA** Rohasche · **RP** Rohprotein · **RL** Rohfett (Rohlipide) · **RF** Rohfaser · **NfE** stickstofffreie Extraktstoffe
+- **Rohfaser** ist bei der Laboranalyse mit fünf Rohnährstoffen ein Pflichtfeld. **ADF** (Säure-Detergenzien-Faser) und **NDF** (Neutral-Detergenzien-Faser) ersetzen sie nicht; die App unterstützt sie derzeit nicht und sagt das im Formular in einer Infobox.
 - **Energie und Protein:** **VES** verdauliche Energie Schweine (MJ/kg) · **VPS** (g/kg) vermutlich verdauliches Protein Schweine
 - **Aminosäuren** (g/kg, brutto): **Lys** Lysin · **Met** Methionin · **Cys** Cystin · **Thr** Threonin · **Trp** Tryptophan · **Ile** Isoleucin · **Leu** Leucin · **Phe** Phenylalanin · **Tyr** Tyrosin · **Val** Valin · **Arg** Arginin · **His** Histidin · **Met+Cys**, **Phe+Tyr** Summen
 - **Verdauliche Aminosäuren:** Vorsilbe **v** (vLys, vMet … vPhe+Tyr); laut Excel limitiert der schlechteste Wert.

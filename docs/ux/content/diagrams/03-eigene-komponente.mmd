@@ -11,9 +11,10 @@ flowchart TD
     nurTS --> nurTSref["Wählt die Komponente aus «Komponenten», z.B. Gerste"]
     nurTSref --> calcTS[[Berechnung]]
     calcTS -->|"Übrige Werte auf diese TS umgerechnet"| anzeige
-    umfang -->|"Fünf Rohnährstoffe"| roh["Gibt Trockensubstanz, Rohasche, Rohprotein, Rohfett, Rohfaser ein"]
+    umfang -->|"Fünf Rohnährstoffe"| roh["Gibt Trockensubstanz, Rohasche, Rohprotein, Rohfett, Rohfaser ein; alle fünf sind Pflichtfelder"]
+    roh -.- infoFaser["Infobox: ADF und NDF werden derzeit nicht unterstützt; Rohfaser ist Pflicht"]
     roh --> komplett{Alle fünf Werte?}
-    komplett -->|"Nein"| fehlerRoh["Fehler: Analyse unvollständig, Weiter gesperrt"]:::err
+    komplett -->|"Nein"| fehlerRoh["Fehler: Analyse unvollständig, z.B. Rohfaser fehlt; Weiter gesperrt"]:::err
     fehlerRoh --> roh
     komplett -->|"Ja"| calcAnalyse[[Berechnung]]
     calcAnalyse --> antwortAnalyse{Antwort der Berechnung}

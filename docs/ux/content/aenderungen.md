@@ -2,7 +2,8 @@
 
 Was sich seit dem Kick-off vom 11.11.2026 an den Abläufen geändert hat, neueste zuerst. Die Nummern verweisen auf die Entscheide in docs/requirements/business-decision-records.md (18 und 19 in obsolete-bdrs.md).
 
-## 01.12.2026: Expertenansicht und 88 % TS
+## 01.12.2026: Expertenansicht, 88 % TS und Rohfaser
+- **Rohfaser** ist bei der Laboranalyse ein Pflichtfeld. Eine Infobox im Formular sagt, dass die App ADF und NDF derzeit nicht unterstützt; manche Laboranalysen enthalten nur einen dieser Werte statt Rohfaser.
 - **Expertenansicht** ist eine globale Einstellung, ein oder aus, und gilt für alle Anzeigen; der Schalter pro Anzeige entfällt. Wo die Einstellung liegt, ist noch offen, vermutlich auf einer Seite «Einstellungen» in einem Dialog.
 - **88 % TS** ist kein Schalter mehr. Die Expertenansicht zeigt neben jedem Wert in Frischsubstanz den Wert bei 88 % TS als Referenz (Entscheid 6).
 - **Frischsubstanz:** Definition ohne den Hinweis auf die Berechnung im Hintergrund; die App zeigt alle Werte in Frischsubstanz.
