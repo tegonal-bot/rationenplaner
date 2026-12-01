@@ -1,6 +1,36 @@
 {
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": [
+		"Weekly PRs, one group per area, for releases that are at least 14 days old.",
+		"Vulnerability fixes ignore the schedule, the release age and the groups, and come immediately."
+	],
 	"extends": [
 		"config:recommended",
-		"github>robstoll/renovate-presets-jvm"
+		"github>robstoll/renovate-presets-jvm",
+		"schedule:earlyMondays"
+	],
+	"minimumReleaseAge": "14 days",
+	"packageRules": [
+		{
+			"description": "One PR per area for minor and patch updates",
+			"matchFileNames": ["docs/ux/**"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "docs/ux"
+		},
+		{
+			"matchFileNames": ["frontend/**"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "frontend"
+		},
+		{
+			"matchFileNames": ["wasm/**"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "wasm"
+		},
+		{
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "GitHub Actions"
+		}
 	]
 }
