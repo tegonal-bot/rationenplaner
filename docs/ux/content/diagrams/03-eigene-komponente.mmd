@@ -26,7 +26,7 @@ flowchart TD
     warnAnalyse --> referenz
     referenz --> calcSchaetzung[[Berechnung]]
     calcSchaetzung --> anzeige["App zeigt Basis-Nährwerte, fehlende Werte geschätzt"]
-    herkunft -->|"Futteretikette"| etikette["Gibt deklarierte Werte ein, z.B. Rohprotein, Rohfett, Rohfaser, Rohasche, Energie, Lysin, Methionin, Calcium, Phosphor, Natrium"]
+    herkunft -->|"Futteretikette"| etikette["Gibt deklarierte Werte ein, z.B. Rohprotein, Rohfett, Rohfaser, Rohasche, Energie, Lysin, Methionin, Calcium, Phosphor, Natrium; optional die Zusatzstoffe wie im Excel: Vitamin A, D3, E in IE/kg und Eisen, Kupfer, Zink, Mangan, Selen in mg/kg"]
     etikette --> tipptZutat[Tippt den Namen einer Zutat]
     tipptZutat --> vorschlaegeZutat["App zeigt Vorschläge getrennt nach Liste: «Komponenten» und «Eigene Komponenten»"]
     vorschlaegeZutat --> listeZutat{Wählt aus welcher Liste?}

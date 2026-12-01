@@ -2,7 +2,8 @@
 
 Was sich seit dem Kick-off vom 11.11.2026 an den Abläufen geändert hat, neueste zuerst. Die Nummern verweisen auf die Entscheide in docs/requirements/business-decision-records.md (18 und 19 in obsolete-bdrs.md).
 
-## 01.12.2026: Expertenansicht, 88 % TS, Rohfaser, Rezept zubereiten, Min und Max
+## 01.12.2026: Expertenansicht, 88 % TS, Rohfaser, Rezept zubereiten, Min und Max, Futteretikette
+- **Futteretikette** (später): neben den deklarierten Nährwerten optional die Zusatzstoffe wie im Excel, Vitamin A, D3 und E (IE/kg) sowie Eisen, Kupfer, Zink, Mangan und Selen (mg/kg).
 - **Min und Max der Optimierung** sind Anteile in % statt kg. Jede Komponente bringt Standardwerte mit: aus den Stammdaten, bei eigenen Komponenten von der Referenz. Nur die Expertenansicht zeigt und ändert sie, in «Rezept optimieren»; geänderte Werte speichert die App mit dem Rezept. Die Warnung im Rezept vergleicht den Anteil mit dem Max (Entscheid 15).
 - **Rezept zubereiten:** neuer Ablauf mit einem Dialog, auf der Startseite, im Rezept und vor dem Drucken. Er rechnet ein Rezept auf eine Zielmenge in kg um, ohne es zu ändern oder etwas zu speichern. Die «gewünschte Gesamtmenge» im Rezept entfällt; sie änderte die kg des Rezepts.
 - **Rohfaser** ist bei der Laboranalyse ein Pflichtfeld. Eine Infobox im Formular sagt, dass die App ADF und NDF derzeit nicht unterstützt; manche Laboranalysen enthalten nur einen dieser Werte statt Rohfaser.

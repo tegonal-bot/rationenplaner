@@ -4,7 +4,7 @@
 - **Rezepte vergleichen:** entfällt. Wer Rezepte vergleichen will, öffnet sie in zwei Tabs oder Fenstern nebeneinander oder druckt sie aus.
 
 ## Ans Ende verschoben
-- **Futteretikette:** eigene Komponente aus einer Futteretikette erfassen. Ohne diese Funktion lässt sich zugekauftes Futter nicht als eigene Komponente erfassen. Offen: ob die Berechnung aus der Etikette überhaupt nötig ist; Etiketten sind meist in Frischsubstanz angegeben.
+- **Futteretikette:** eigene Komponente aus einer Futteretikette erfassen. Ohne diese Funktion lässt sich zugekauftes Futter nicht als eigene Komponente erfassen. Neben den deklarierten Nährwerten gibt man optional die Zusatzstoffe ein, wie im Excel: Vitamin A, D3 und E (IE/kg) sowie Eisen, Kupfer, Zink, Mangan und Selen (mg/kg). Offen: ob die Berechnung aus der Etikette überhaupt nötig ist; Etiketten sind meist in Frischsubstanz angegeben.
 
 ## Für später vorgemerkt
 - Rückgängig machen mit Ctrl+Z; vorerst zeigt die Optimierung eine Vorschau, die man verwerfen kann.
