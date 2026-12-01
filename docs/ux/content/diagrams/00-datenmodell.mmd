@@ -3,7 +3,7 @@
 %% gruppentitel: unten-links
 flowchart TD
     inImport["Eingabe, optional: Datei aus einem früheren Export; ersetzt alle gespeicherten Daten"]:::input
-    katalog("App, Stammdaten: Katalog mit rund 300 Futterkomponenten"):::app
+    katalog("App, Stammdaten: Katalog mit rund 300 Futterkomponenten, je mit Standard für Min und Max in %"):::app
     inFavorit["Eingabe, optional: «Favorit» als Filter, Preis"]:::input
 
     inEigene["Eingabe: Name und Laboranalyse (nur Trockensubstanz oder fünf Rohnährstoffe; bezogen auf TS oder Frischsubstanz; Komponente als Referenz) oder Kopie einer Komponente; später auch Futteretikette"]:::input
@@ -21,7 +21,7 @@ flowchart TD
     kosten["Kosten pro 100 kg und pro Mischung, wenn Preise erfasst"]:::out
     mischliste["Rezept zubereiten: kg und % pro Komponente für eine Zielmenge, nicht gespeichert; Druckansicht A4 im neuen Tab"]:::out
 
-    inOpt["Eingabe Optimieren: Auswahl aus beiden Listen, Min und Max je Komponente"]:::input
+    inOpt["Eingabe Optimieren: Auswahl aus beiden Listen; Min und Max in % je Komponente nur in der Expertenansicht"]:::input
     vorschlag["Optimierte Mengen"]:::out
     ergaenzung["Profil fürs Ergänzungsfutter, zum Bestellen; per Klick in «Eigene Komponenten» übernehmen"]:::out
     export["Export-Datei mit allen gespeicherten Daten: Rezepte, Angaben zu «Komponenten», «Eigene Komponenten»; zum Sichern oder für ein anderes Gerät"]:::out

@@ -26,7 +26,7 @@ flowchart TD
     gueltig -->|"Nein"| fehlerMenge["Fehler: Menge ist keine gültige Zahl"]:::err
     fehlerMenge --> mengen
     gueltig -->|"Ja"| limite{Komponente über ihrer Limite?}
-    limite -->|"Ja"| warnLimite["Warnung: Komponente über der Limite, die auch die Optimierung verwendet"]:::warn
+    limite -->|"Ja"| warnLimite["Warnung: Anteil der Komponente über ihrem Max in %, das auch die Optimierung verwendet"]:::warn
     warnLimite --> calc
     limite -->|"Nein"| calc[[Berechnung]]
     calc --> antwort{Antwort der Berechnung}
