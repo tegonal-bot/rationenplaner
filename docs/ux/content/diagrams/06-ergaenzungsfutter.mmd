@@ -9,8 +9,7 @@ flowchart TD
     antwort -->|"ok"| profil["App zeigt, welche Nährwerte das Ergänzungsfutter haben muss (Basis-Nährwerte)"]
     antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Profil ausserhalb üblicher Werte"]:::warn
     warnCalc --> profil
-    profil -.->|"Schaltet «Expertenansicht» ein"| profilExpert[App zeigt alle Nährwerte]
-    profilExpert -.->|"Schaltet «88 % TS» ein"| profilTS[App zeigt Profil bei 88 % TS]
+    profil -.->|"Expertenansicht eingeschaltet"| profilExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
     profil --> speichern["Klickt «Zu eigenen Komponenten hinzufügen»"]
     speichern --> gespeichert["App legt es in «Eigene Komponenten» ab, Herkunft Ergänzungsfutter"]
     gespeichert --> referenz["Rezeptzeile verweist auf den Eintrag in «Eigene Komponenten»"]

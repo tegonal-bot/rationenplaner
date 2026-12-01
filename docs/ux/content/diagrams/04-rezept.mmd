@@ -33,8 +33,7 @@ flowchart TD
     antwort -->|"ok"| live["App zeigt Gesamtmenge, Anteile in % neben den kg, Basis-Nährwerte, Bewertung, Kosten"]
     antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Wert knapp ausserhalb der Empfehlung"]:::warn
     antwort -->|"Fehler"| fehlerCalc["Fehler aus der Berechnung, z.B. Wert deutlich unter der Empfehlung; mit wenigen Komponenten normal"]:::err
-    live -.->|"Schaltet «Expertenansicht» ein"| liveExpert[App zeigt alle Nährwerte mit Bewertung]
-    liveExpert -.->|"Schaltet «88 % TS» ein"| liveTS[App zeigt Nährwerte und Bewertung bei 88 % TS]
+    live -.->|"Expertenansicht eingeschaltet"| liveExpert["App zeigt alle Nährwerte mit Bewertung, je in Frischsubstanz und bei 88 % TS"]
     live -.->|"Klickt «Ergänzungsfutter berechnen»"| ergf[[Ergänzungsfutter berechnen]]
     live --> wie{Wie weiter?}
     warnCalc --> wie

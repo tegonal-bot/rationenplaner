@@ -8,9 +8,10 @@
 
 ## Basis- und Expertenansicht
 - Gilt für Anzeigen mit Nährwerten: «Komponenten», «Eigene Komponenten», Rezept, Optimieren, Ergänzungsfutter. Eingaben sind in beiden Ansichten gleich; einzige Ausnahme ist das Aminosäuren-Niveau, das nur die Expertenansicht zeigt und ändern lässt.
+- **Einstellung «Expertenansicht»:** eine globale Einstellung, ein oder aus. Sie gilt für alle Anzeigen; es gibt keinen Schalter pro Anzeige. Wo die Einstellung liegt, ist noch offen, vermutlich auf einer Seite «Einstellungen» in einem Dialog.
 - **Basisansicht** (Standard): wenige Werte, für Laien verständlich, je mit Bewertung zu tief, ok oder zu hoch.
-- **Expertenansicht:** alle Werte, welche die Berechnung liefert, je mit Bewertung und Verhältnis zum Bedarf in % (wie «Relation zum Bedarf in %» im Excel).
-- **88 % TS:** Schalter in der Expertenansicht, der die angezeigten Werte auf 88 % Trockensubstanz umrechnet.
+- **Expertenansicht:** alle Werte, welche die Berechnung liefert, je mit Bewertung und Verhältnis zum Bedarf in % (wie «Relation zum Bedarf in %» im Excel). Neben jedem Wert in Frischsubstanz steht der Wert bei 88 % TS.
+- **88 % TS:** Referenzwert zum berechneten Wert in Frischsubstanz, nur in der Expertenansicht.
 
 ## Begriffe
 - **Komponente:** Futtermittel aus dem Katalog «Komponenten» (rund 300, Daten aus dem Excel), mit Name; lässt sich in «Eigene Komponenten» kopieren und anpassen.
@@ -23,7 +24,7 @@
 - **Stammdaten:** Daten, welche die App mitbringt: Katalog «Komponenten», Tierprofile, Fütterungsempfehlungen. FiBL kann sie ändern; Änderungen kommen mit einer neuen Version der App.
 - **Berechnung:** die WebAssembly-Komponente mit den Daten und Formeln aus dem Excel. Die App schickt die Eingaben und zeigt die Antwort: Werte, Bewertung, Hinweise.
 - **TS:** Trockensubstanz.
-- **Frischsubstanz:** das Futter, wie es gemischt und verfüttert wird, mit Wasser. Die App zeigt die Zusammensetzung in Frischsubstanz; für den Abgleich mit dem Bedarf rechnet sie im Hintergrund über 88 % TS.
+- **Frischsubstanz:** das Futter, wie es gemischt und verfüttert wird, mit Wasser. Die App zeigt alle Werte in Frischsubstanz; die Expertenansicht zeigt daneben den Wert bei 88 % TS als Referenz.
 - **Später:** ans Ende verschoben, grau markiert; siehe Reiter «Später».
 - **Warnung:** man kann weiterarbeiten. **Fehler:** muss korrigiert werden.
 - **Drucken:** Die App erzeugt keine PDF-Dateien. «Drucken» öffnet einen neuen Tab mit einer schlichten Druckansicht der Daten, z.B. Rezept mit Mischliste oder Profil des Ergänzungsfutters: A4, Standardschrift, gut lesbare Typografie. Gedruckt wird über den Browser.

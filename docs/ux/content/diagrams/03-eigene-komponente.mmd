@@ -42,8 +42,7 @@ flowchart TD
     antwortEtikette -->|"Fehler"| fehlerEtikette["Fehler aus der Berechnung, z.B. keine Lösung gefunden"]:::err
     fehlerEtikette --> etikette
     herkunft -->|"Ergänzungsfutter"| ergf[["Wird im Rezept berechnet: Ergänzungsfutter berechnen"]]
-    anzeige -.->|"Schaltet «Expertenansicht» ein"| anzeigeExpert[App zeigt alle Nährwerte]
-    anzeigeExpert -.->|"Schaltet «88 % TS» ein"| anzeigeTS[App zeigt Nährwerte bei 88 % TS]
+    anzeige -.->|"Expertenansicht eingeschaltet"| anzeigeExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
     anzeige --> pruefen[Prüft oder ändert Werte und gibt Namen ein]
     pruefen --> speichern(["Klickt «Speichern», App legt sie in «Eigene Komponenten» ab"])
 

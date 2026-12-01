@@ -8,8 +8,7 @@ flowchart TD
     keine -.->|"Klickt «Eigene Komponente»"| eigene[[Eigene Komponente erfassen]]
     treffer -->|"Ja"| wahl[Wählt Komponente aus «Komponenten»]
     wahl --> details[App zeigt Basis-Nährwerte]
-    details -.->|"Schaltet «Expertenansicht» ein"| detailsExpert[App zeigt alle Nährwerte]
-    detailsExpert -.->|"Schaltet «88 % TS» ein"| detailsTS[App zeigt Nährwerte bei 88 % TS]
+    details -.->|"Expertenansicht eingeschaltet"| detailsExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
     wahl -.->|"optional"| preis[Gibt Preis ein]
     preis --> zahl{Gültige Zahl?}
     zahl -->|"Nein"| fehlerPreis["Fehler: Preis ist keine gültige Zahl"]:::err

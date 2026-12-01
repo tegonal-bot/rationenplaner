@@ -2,6 +2,11 @@
 
 Was sich seit dem Kick-off vom 11.11.2026 an den Abläufen geändert hat, neueste zuerst. Die Nummern verweisen auf die Entscheide in docs/requirements/business-decision-records.md (18 und 19 in obsolete-bdrs.md).
 
+## 01.12.2026: Expertenansicht und 88 % TS
+- **Expertenansicht** ist eine globale Einstellung, ein oder aus, und gilt für alle Anzeigen; der Schalter pro Anzeige entfällt. Wo die Einstellung liegt, ist noch offen, vermutlich auf einer Seite «Einstellungen» in einem Dialog.
+- **88 % TS** ist kein Schalter mehr. Die Expertenansicht zeigt neben jedem Wert in Frischsubstanz den Wert bei 88 % TS als Referenz (Entscheid 6).
+- **Frischsubstanz:** Definition ohne den Hinweis auf die Berechnung im Hintergrund; die App zeigt alle Werte in Frischsubstanz.
+
 ## 25.11.2026: Entscheide und Rückmeldungen vom 16. bis 25.11.
 - **Rezepte vergleichen** entfällt (Entscheid 8): Ablauf, Link in der Übersicht und Boxen im Datenmodell entfernt. Wer vergleichen will, öffnet Rezepte in zwei Tabs oder druckt sie aus; siehe «Später», «Nicht mehr im Umfang».
 - **Tierprofile in den Stammdaten:** Tierprofile mit Gewichtsbereich und Aminosäuren-Niveau gehören zu den Stammdaten; FiBL kann sie dort ändern und weitere ergänzen. Die vier Profile im Ablauf sind die bisher vorgesehenen Standardprofile: Ferkel 8 bis 40 kg, Masttiere 8 bis 120 kg, trächtige Sauen und laktierende Sauen je 80 bis 300 kg. Vorher galten Ferkel 0 bis 25 kg und Masttiere 20 bis 110 kg wie im Excel, Sauen ohne Gewicht. Ausserhalb des Bereichs zeigt die App einen Fehler; man korrigiert das Gewicht oder wählt ein passenderes Profil (Entscheid 20).

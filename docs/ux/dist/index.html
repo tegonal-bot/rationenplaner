@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rationenplaner – UX Flows</title>
     <script type="module" crossorigin>var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.getPrototypeOf,a=Object.prototype.hasOwnProperty,o=(e,t,n)=>()=>{if(n)throw n[0];try{return e&&(t=e(e=0)),t}catch(e){throw n=[e],e}},s=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),l=(e,n)=>{let r={};for(var i in e)t(r,i,{get:e[i],enumerable:!0});return n||t(r,Symbol.toStringTag,{value:`Module`}),r},u=(e,i,o,s)=>{if(i&&typeof i==`object`||typeof i==`function`)for(var l=r(i),u=0,d=l.length,f;u<d;u++)f=l[u],!a.call(e,f)&&f!==o&&t(e,f,{get:(e=>i[e]).bind(null,f),enumerable:!(s=n(i,f))||s.enumerable});return e},d=(n,r,o)=>(o=n==null?{}:e(i(n)),u(r||!n||!n.__esModule||!a.call(n,`default`)?t(o,`default`,{value:n,enumerable:!0}):o,n)),f=(e=>typeof require<`u`?require:typeof Proxy<`u`?new Proxy(e,{get:(e,t)=>(typeof require<`u`?require:e)[t]}):e)(function(e){if(typeof require<`u`)return require.apply(this,arguments);throw Error('Calling `require` for "'+e+"\" in an environment that doesn't expose the `require` function. See https://rolldown.rs/in-depth/bundling-cjs#require-external-modules for more details.")});(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var p=`%% title: Übersicht
-%% desc: Von oben nach unten: was die App mitbringt, was der Betrieb eingibt, was gespeichert wird und was er erhält. Katalog, Tierprofile, Empfehlungen und Berechnung liefert die WebAssembly-Komponente; Katalog, Tierprofile und Empfehlungen sind Stammdaten, die FiBL ändern kann. Jede Nährwert-Anzeige hat eine Basis- und eine Expertenansicht; in der Expertenansicht lassen sich die Werte auf 88 % Trockensubstanz umrechnen.
+%% desc: Von oben nach unten: was die App mitbringt, was der Betrieb eingibt, was gespeichert wird und was er erhält. Katalog, Tierprofile, Empfehlungen und Berechnung liefert die WebAssembly-Komponente; Katalog, Tierprofile und Empfehlungen sind Stammdaten, die FiBL ändern kann. Jede Nährwert-Anzeige hat eine Basis- und eine Expertenansicht; eine globale Einstellung schaltet die Expertenansicht ein. Sie zeigt neben jedem Wert in Frischsubstanz den Wert bei 88 % Trockensubstanz als Referenz.
 %% gruppentitel: unten-links
 flowchart TD
     inImport["Eingabe, optional: Datei aus einem früheren Export; ersetzt alle gespeicherten Daten"]:::input
@@ -94,8 +94,7 @@ flowchart TD
     keine -.->|"Klickt «Eigene Komponente»"| eigene[[Eigene Komponente erfassen]]
     treffer -->|"Ja"| wahl[Wählt Komponente aus «Komponenten»]
     wahl --> details[App zeigt Basis-Nährwerte]
-    details -.->|"Schaltet «Expertenansicht» ein"| detailsExpert[App zeigt alle Nährwerte]
-    detailsExpert -.->|"Schaltet «88 % TS» ein"| detailsTS[App zeigt Nährwerte bei 88 % TS]
+    details -.->|"Expertenansicht eingeschaltet"| detailsExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
     wahl -.->|"optional"| preis[Gibt Preis ein]
     preis --> zahl{Gültige Zahl?}
     zahl -->|"Nein"| fehlerPreis["Fehler: Preis ist keine gültige Zahl"]:::err
@@ -152,8 +151,7 @@ flowchart TD
     antwortEtikette -->|"Fehler"| fehlerEtikette["Fehler aus der Berechnung, z.B. keine Lösung gefunden"]:::err
     fehlerEtikette --> etikette
     herkunft -->|"Ergänzungsfutter"| ergf[["Wird im Rezept berechnet: Ergänzungsfutter berechnen"]]
-    anzeige -.->|"Schaltet «Expertenansicht» ein"| anzeigeExpert[App zeigt alle Nährwerte]
-    anzeigeExpert -.->|"Schaltet «88 % TS» ein"| anzeigeTS[App zeigt Nährwerte bei 88 % TS]
+    anzeige -.->|"Expertenansicht eingeschaltet"| anzeigeExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
     anzeige --> pruefen[Prüft oder ändert Werte und gibt Namen ein]
     pruefen --> speichern(["Klickt «Speichern», App legt sie in «Eigene Komponenten» ab"])
 
@@ -194,8 +192,7 @@ flowchart TD
     antwort -->|"ok"| live["App zeigt Gesamtmenge, Anteile in % neben den kg, Basis-Nährwerte, Bewertung, Kosten"]
     antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Wert knapp ausserhalb der Empfehlung"]:::warn
     antwort -->|"Fehler"| fehlerCalc["Fehler aus der Berechnung, z.B. Wert deutlich unter der Empfehlung; mit wenigen Komponenten normal"]:::err
-    live -.->|"Schaltet «Expertenansicht» ein"| liveExpert[App zeigt alle Nährwerte mit Bewertung]
-    liveExpert -.->|"Schaltet «88 % TS» ein"| liveTS[App zeigt Nährwerte und Bewertung bei 88 % TS]
+    live -.->|"Expertenansicht eingeschaltet"| liveExpert["App zeigt alle Nährwerte mit Bewertung, je in Frischsubstanz und bei 88 % TS"]
     live -.->|"Klickt «Ergänzungsfutter berechnen»"| ergf[[Ergänzungsfutter berechnen]]
     live --> wie{Wie weiter?}
     warnCalc --> wie
@@ -246,8 +243,7 @@ flowchart TD
     antwort -->|"ok"| vorschau[App zeigt neue Mengen in kg und % und Basis-Nährwerte neben den alten]
     antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Mineralstoffe ergänzt, Werte ausserhalb der Toleranz"]:::warn
     warnCalc --> vorschau
-    vorschau -.->|"Schaltet «Expertenansicht» ein"| vorschauExpert[App zeigt alle Nährwerte im Vergleich]
-    vorschauExpert -.->|"Schaltet «88 % TS» ein"| vorschauTS[App zeigt den Vergleich bei 88 % TS]
+    vorschau -.->|"Expertenansicht eingeschaltet"| vorschauExpert["App zeigt alle Nährwerte im Vergleich, je in Frischsubstanz und bei 88 % TS"]
     vorschau -->|"Klickt «Verwerfen»"| liste
     vorschau -->|"Klickt «Übernehmen»"| fertig([Komponenten und Mengen im Rezept gespeichert])
 
@@ -264,8 +260,7 @@ flowchart TD
     antwort -->|"ok"| profil["App zeigt, welche Nährwerte das Ergänzungsfutter haben muss (Basis-Nährwerte)"]
     antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Profil ausserhalb üblicher Werte"]:::warn
     warnCalc --> profil
-    profil -.->|"Schaltet «Expertenansicht» ein"| profilExpert[App zeigt alle Nährwerte]
-    profilExpert -.->|"Schaltet «88 % TS» ein"| profilTS[App zeigt Profil bei 88 % TS]
+    profil -.->|"Expertenansicht eingeschaltet"| profilExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
     profil --> speichern["Klickt «Zu eigenen Komponenten hinzufügen»"]
     speichern --> gespeichert["App legt es in «Eigene Komponenten» ab, Herkunft Ergänzungsfutter"]
     gespeichert --> referenz["Rezeptzeile verweist auf den Eintrag in «Eigene Komponenten»"]
@@ -277,6 +272,11 @@ flowchart TD
 `,b=`# Änderungen
 
 Was sich seit dem Kick-off vom 11.11.2026 an den Abläufen geändert hat, neueste zuerst. Die Nummern verweisen auf die Entscheide in docs/requirements/business-decision-records.md (18 und 19 in obsolete-bdrs.md).
+
+## 01.12.2026: Expertenansicht und 88 % TS
+- **Expertenansicht** ist eine globale Einstellung, ein oder aus, und gilt für alle Anzeigen; der Schalter pro Anzeige entfällt. Wo die Einstellung liegt, ist noch offen, vermutlich auf einer Seite «Einstellungen» in einem Dialog.
+- **88 % TS** ist kein Schalter mehr. Die Expertenansicht zeigt neben jedem Wert in Frischsubstanz den Wert bei 88 % TS als Referenz (Entscheid 6).
+- **Frischsubstanz:** Definition ohne den Hinweis auf die Berechnung im Hintergrund; die App zeigt alle Werte in Frischsubstanz.
 
 ## 25.11.2026: Entscheide und Rückmeldungen vom 16. bis 25.11.
 - **Rezepte vergleichen** entfällt (Entscheid 8): Ablauf, Link in der Übersicht und Boxen im Datenmodell entfernt. Wer vergleichen will, öffnet Rezepte in zwei Tabs oder druckt sie aus; siehe «Später», «Nicht mehr im Umfang».
@@ -314,9 +314,10 @@ Was sich seit dem Kick-off vom 11.11.2026 an den Abläufen geändert hat, neuest
 
 ## Basis- und Expertenansicht
 - Gilt für Anzeigen mit Nährwerten: «Komponenten», «Eigene Komponenten», Rezept, Optimieren, Ergänzungsfutter. Eingaben sind in beiden Ansichten gleich; einzige Ausnahme ist das Aminosäuren-Niveau, das nur die Expertenansicht zeigt und ändern lässt.
+- **Einstellung «Expertenansicht»:** eine globale Einstellung, ein oder aus. Sie gilt für alle Anzeigen; es gibt keinen Schalter pro Anzeige. Wo die Einstellung liegt, ist noch offen, vermutlich auf einer Seite «Einstellungen» in einem Dialog.
 - **Basisansicht** (Standard): wenige Werte, für Laien verständlich, je mit Bewertung zu tief, ok oder zu hoch.
-- **Expertenansicht:** alle Werte, welche die Berechnung liefert, je mit Bewertung und Verhältnis zum Bedarf in % (wie «Relation zum Bedarf in %» im Excel).
-- **88 % TS:** Schalter in der Expertenansicht, der die angezeigten Werte auf 88 % Trockensubstanz umrechnet.
+- **Expertenansicht:** alle Werte, welche die Berechnung liefert, je mit Bewertung und Verhältnis zum Bedarf in % (wie «Relation zum Bedarf in %» im Excel). Neben jedem Wert in Frischsubstanz steht der Wert bei 88 % TS.
+- **88 % TS:** Referenzwert zum berechneten Wert in Frischsubstanz, nur in der Expertenansicht.
 
 ## Begriffe
 - **Komponente:** Futtermittel aus dem Katalog «Komponenten» (rund 300, Daten aus dem Excel), mit Name; lässt sich in «Eigene Komponenten» kopieren und anpassen.
@@ -329,7 +330,7 @@ Was sich seit dem Kick-off vom 11.11.2026 an den Abläufen geändert hat, neuest
 - **Stammdaten:** Daten, welche die App mitbringt: Katalog «Komponenten», Tierprofile, Fütterungsempfehlungen. FiBL kann sie ändern; Änderungen kommen mit einer neuen Version der App.
 - **Berechnung:** die WebAssembly-Komponente mit den Daten und Formeln aus dem Excel. Die App schickt die Eingaben und zeigt die Antwort: Werte, Bewertung, Hinweise.
 - **TS:** Trockensubstanz.
-- **Frischsubstanz:** das Futter, wie es gemischt und verfüttert wird, mit Wasser. Die App zeigt die Zusammensetzung in Frischsubstanz; für den Abgleich mit dem Bedarf rechnet sie im Hintergrund über 88 % TS.
+- **Frischsubstanz:** das Futter, wie es gemischt und verfüttert wird, mit Wasser. Die App zeigt alle Werte in Frischsubstanz; die Expertenansicht zeigt daneben den Wert bei 88 % TS als Referenz.
 - **Später:** ans Ende verschoben, grau markiert; siehe Reiter «Später».
 - **Warnung:** man kann weiterarbeiten. **Fehler:** muss korrigiert werden.
 - **Drucken:** Die App erzeugt keine PDF-Dateien. «Drucken» öffnet einen neuen Tab mit einer schlichten Druckansicht der Daten, z.B. Rezept mit Mischliste oder Profil des Ergänzungsfutters: A4, Standardschrift, gut lesbare Typografie. Gedruckt wird über den Browser.

@@ -24,8 +24,7 @@ flowchart TD
     antwort -->|"ok"| vorschau[App zeigt neue Mengen in kg und % und Basis-Nährwerte neben den alten]
     antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Mineralstoffe ergänzt, Werte ausserhalb der Toleranz"]:::warn
     warnCalc --> vorschau
-    vorschau -.->|"Schaltet «Expertenansicht» ein"| vorschauExpert[App zeigt alle Nährwerte im Vergleich]
-    vorschauExpert -.->|"Schaltet «88 % TS» ein"| vorschauTS[App zeigt den Vergleich bei 88 % TS]
+    vorschau -.->|"Expertenansicht eingeschaltet"| vorschauExpert["App zeigt alle Nährwerte im Vergleich, je in Frischsubstanz und bei 88 % TS"]
     vorschau -->|"Klickt «Verwerfen»"| liste
     vorschau -->|"Klickt «Übernehmen»"| fertig([Komponenten und Mengen im Rezept gespeichert])
 
