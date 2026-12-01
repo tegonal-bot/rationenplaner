@@ -1,0 +1,17 @@
+%% title: Rezept zubereiten
+%% desc: Ein Dialog rechnet ein gespeichertes Rezept auf eine Zielmenge in kg um, z.B. für den Mischwagen. Der Dialog öffnet sich von drei Orten: auf der Startseite als zentrale Funktion, im Rezept und vor dem Drucken. Die App ändert das Rezept nicht und speichert die Zielmenge nicht; sie rechnet bei jedem Öffnen neu.
+flowchart TD
+    vonStart(["Klickt auf der Startseite «Rezept zubereiten»"]) --> waehlt[Wählt im Dialog ein Rezept]
+    vonRezept(["Klickt im Rezept «Rezept zubereiten»"]) --> dialog
+    vonDruck(["Klickt im Rezept «Drucken»"]) --> dialog
+    waehlt --> dialog["App zeigt das Rezept im Dialog: Komponenten mit kg und %; Zielmenge = Gesamtmenge des Rezepts"]
+    dialog --> wie{Wie weiter?}
+    wie -->|"Ändert die Zielmenge in kg"| gueltig{Gültige Zielmenge?}
+    gueltig -->|"Nein"| fehlerZiel["Fehler: Zielmenge ist keine gültige Zahl über 0"]:::err
+    fehlerZiel --> wie
+    gueltig -->|"Ja"| umrechnen["App rechnet die kg aller Komponenten im gleichen Verhältnis auf die Zielmenge um und zeigt sie sofort"]
+    umrechnen --> wie
+    wie -->|"Klickt «Drucken»"| druck(["App öffnet in einem neuen Tab die Druckansicht A4 mit den Mengen für die Zielmenge"])
+    wie -->|"Schliesst den Dialog"| zu(["App verwirft die Zielmenge; das Rezept bleibt unverändert"])
+
+    classDef err fill:#FFCDC2,stroke:#FF7556

@@ -1,0 +1,49 @@
+%% title: Eigene Komponente erfassen
+%% desc: Bei der Laboranalyse gibt man an, ob sich die Werte auf die Trockensubstanz oder auf die Frischsubstanz beziehen. Liefert das Labor nur die Trockensubstanz, übernimmt die App die übrigen Werte der gewählten Komponente, umgerechnet auf diese TS. Aus fünf Rohnährstoffen und einer ähnlichen Komponente aus der Liste «Komponenten» schätzt sie alle übrigen Nährwerte. Min und Max in % für die Optimierung übernimmt die eigene Komponente von der Referenz oder von der kopierten Komponente. Neue eigene Komponenten landen in der Liste «Eigene Komponenten». Die App weist nicht aus, ob ein Wert geschätzt ist oder aus der Analyse stammt. «Berechnung» ist die WebAssembly-Komponente: die App schickt die Eingaben und zeigt die Antwort als ok, Warnung oder Fehler.
+%% spaeter: etikette
+flowchart TD
+    start(["Klickt «Eigene Komponente»"]) --> herkunft{Wählt Herkunft}
+    herkunft -->|"Laboranalyse"| basis["Wählt, worauf sich die Werte beziehen: Trockensubstanz oder Frischsubstanz"]
+    basis --> umfang{Was liefert das Labor?}
+    umfang -->|"Nur Trockensubstanz"| nurTS[Gibt die Trockensubstanz ein]
+    nurTS --> nurTSref["Wählt die Komponente aus «Komponenten», z.B. Gerste"]
+    nurTSref --> calcTS[[Berechnung]]
+    calcTS -->|"Übrige Werte auf diese TS umgerechnet"| anzeige
+    umfang -->|"Fünf Rohnährstoffe"| roh["Gibt Trockensubstanz, Rohasche, Rohprotein, Rohfett, Rohfaser ein; alle fünf sind Pflichtfelder"]
+    roh -.- infoFaser["Infobox: ADF und NDF werden derzeit nicht unterstützt; Rohfaser ist Pflicht"]
+    roh --> komplett{Alle fünf Werte?}
+    komplett -->|"Nein"| fehlerRoh["Fehler: Analyse unvollständig, z.B. Rohfaser fehlt; Weiter gesperrt"]:::err
+    fehlerRoh --> roh
+    komplett -->|"Ja"| calcAnalyse[[Berechnung]]
+    calcAnalyse --> antwortAnalyse{Antwort der Berechnung}
+    antwortAnalyse -->|"Fehler"| fehlerAnalyse["Fehler aus der Berechnung, z.B. Werte zusammen über 1000 g/kg TS"]:::err
+    fehlerAnalyse --> roh
+    antwortAnalyse -->|"ok"| vorschlag["App zeigt ähnliche Komponenten aus der Liste «Komponenten»"]
+    antwortAnalyse -->|"Hinweis"| warnAnalyse["Warnung aus der Berechnung, z.B. keine ähnliche Komponente gefunden"]:::warn
+    vorschlag --> referenz["Wählt Referenz aus der Liste «Komponenten»"]
+    warnAnalyse --> referenz
+    referenz --> calcSchaetzung[[Berechnung]]
+    calcSchaetzung --> anzeige["App zeigt Basis-Nährwerte, fehlende Werte geschätzt"]
+    herkunft -->|"Futteretikette"| etikette["Gibt deklarierte Werte ein, z.B. Rohprotein, Rohfett, Rohfaser, Rohasche, Energie, Lysin, Methionin, Calcium, Phosphor, Natrium; optional die Zusatzstoffe wie im Excel: Vitamin A, D3, E in IE/kg und Eisen, Kupfer, Zink, Mangan, Selen in mg/kg"]
+    etikette --> tipptZutat[Tippt den Namen einer Zutat]
+    tipptZutat --> vorschlaegeZutat["App zeigt Vorschläge getrennt nach Liste: «Komponenten» und «Eigene Komponenten»"]
+    vorschlaegeZutat --> listeZutat{Wählt aus welcher Liste?}
+    listeZutat -->|"«Komponenten»"| zutatKatalog[Wählt Zutat aus «Komponenten»]
+    listeZutat -->|"«Eigene Komponenten»"| zutatEigene[Wählt Zutat aus «Eigene Komponenten»]
+    zutatKatalog --> weitere{Weitere Zutat?}
+    zutatEigene --> weitere
+    weitere -->|"Ja"| tipptZutat
+    weitere -->|"Nein"| calcEtikette[[Berechnung]]
+    calcEtikette --> antwortEtikette{Antwort der Berechnung}
+    antwortEtikette -->|"ok"| anzeige
+    antwortEtikette -->|"Hinweis"| warnEtikette["Warnung aus der Berechnung, z.B. Werte weichen von der Etikette ab"]:::warn
+    warnEtikette --> anzeige
+    antwortEtikette -->|"Fehler"| fehlerEtikette["Fehler aus der Berechnung, z.B. keine Lösung gefunden"]:::err
+    fehlerEtikette --> etikette
+    herkunft -->|"Ergänzungsfutter"| ergf[["Wird im Rezept berechnet: Ergänzungsfutter berechnen"]]
+    anzeige -.->|"Expertenansicht eingeschaltet"| anzeigeExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
+    anzeige --> pruefen[Prüft oder ändert Werte und gibt Namen ein]
+    pruefen --> speichern(["Klickt «Speichern», App legt sie in «Eigene Komponenten» ab"])
+
+    classDef warn fill:#FFE0C2,stroke:#FF9E42
+    classDef err fill:#FFCDC2,stroke:#FF7556

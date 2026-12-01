@@ -1,0 +1,26 @@
+%% title: Einstieg und Daten
+%% desc: Keine Benutzerkonten: Daten bleiben im Browser und wandern per Export/Import auf andere Geräte. Beim ersten Besuch zeigt die App eine kurze Einführung. Die App ist mehrsprachig.
+flowchart TD
+    start([Öffnet die App]) --> daten{Daten im Browser?}
+    daten -->|"Ja"| home["App zeigt Startseite: Rezepte mit Änderungsdatum, «Rezept zubereiten», «Komponenten», «Eigene Komponenten»"]
+    daten -->|"Nein, erster Besuch"| einfuehrung["App zeigt eine Einführung in wenigen Folien: was die App kann, wie sie funktioniert, wen man bei Fragen kontaktiert"]
+    einfuehrung -->|"Blättert durch oder schliesst die Einführung"| leer[App zeigt leere Startseite]
+    leer --> hinweis["Warnung: Daten bleiben nur in diesem Browser, regelmässig exportieren"]:::warn
+    hinweis --> home
+    home --> imp["Klickt «Importieren» und wählt Datei"]
+    imp --> lesbar{Datei lesbar?}
+    lesbar -->|"Nein"| fehlerDatei["Fehler: Datei kann nicht gelesen werden"]:::err
+    fehlerDatei --> imp
+    lesbar -->|"Ja"| ersetzen["Warnung: vorhandene Daten werden ersetzt"]:::warn
+    ersetzen -->|"Klickt «Ersetzen»"| home
+    home -.-> sprache[Wählt Sprache, App wechselt die Sprache]
+    home -->|"Wählt einen Bereich"| zuRezept
+    subgraph bereiche ["Bereiche der App"]
+        direction TB
+        zuRezept[[Rezept erstellen und bewerten]] ~~~ zuZubereiten[[Rezept zubereiten]] ~~~ zuKomp[[Komponenten und Favoriten]] ~~~ zuEigene[[Eigene Komponente erfassen]]
+    end
+    home --> exp["Klickt «Exportieren»"]
+    exp --> datei([App lädt Datei herunter])
+
+    classDef warn fill:#FFE0C2,stroke:#FF9E42
+    classDef err fill:#FFCDC2,stroke:#FF7556
