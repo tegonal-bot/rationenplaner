@@ -1,0 +1,33 @@
+%% title: Rezept optimieren
+%% desc: Ausgangspunkt sind die ausgewählten Komponenten aus zwei Listen: «Komponenten» und «Eigene Komponenten»; der Filter «Nur Favoriten» hilft bei der Auswahl. Gesucht werden die Mengen mit der kleinsten gewichteten Abweichung von den Zielwerten, nicht die günstigste Mischung. «Berechnung» ist die WebAssembly-Komponente: die App schickt Auswahl und Grenzen und zeigt die Antwort als ok, Warnung oder Fehler.
+%% frage: grenzen | Entscheid 21: Muss die Optimierung die maximale Futteraufnahme pro Tag und den Bereich der verdaulichen Energie Schweine einhalten? FiBL: sonst nicht praxistauglich; geplant war eine erste Version ohne.
+flowchart TD
+    start(["Klickt «Optimieren» im Rezept"]) --> auswahl["App zeigt zwei Listen: «Komponenten» und «Eigene Komponenten»; die des Rezepts sind ausgewählt"]
+    auswahl -.->|"Schaltet Filter «Nur Favoriten» ein"| filter[App zeigt nur Favoriten]
+    auswahl --> liste{Ändert Auswahl in welcher Liste?}
+    liste -->|"«Komponenten»"| ausKatalog[Wählt Komponenten aus «Komponenten» ab oder zu]
+    liste -->|"«Eigene Komponenten»"| ausEigene[Wählt Komponenten aus «Eigene Komponenten» ab oder zu]
+    ausKatalog --> genug{Mindestens eine Komponente gewählt?}
+    ausEigene --> genug
+    liste -->|"Keine Änderung"| genug
+    genug -->|"Nein"| fehlerAuswahl["Fehler: keine Komponente gewählt"]:::err
+    fehlerAuswahl --> liste
+    genug -->|"Ja"| grenzen["Passt Min und Max in kg je Komponente an"]
+    grenzen --> gueltig{Min unter Max?}
+    gueltig -->|"Nein"| fehlerGrenzen["Fehler: Grenzen widersprechen sich"]:::err
+    fehlerGrenzen --> grenzen
+    gueltig -->|"Ja"| rechnen["Klickt «Berechnen»"]
+    rechnen --> calc[[Berechnung]]
+    calc --> antwort{Antwort der Berechnung}
+    antwort -->|"Fehler"| fehlerCalc["Fehler aus der Berechnung, z.B. keine Lösung, Komponenten oder Grenzen anpassen"]:::err
+    fehlerCalc --> liste
+    antwort -->|"ok"| vorschau[App zeigt neue Mengen in kg und % und Basis-Nährwerte neben den alten]
+    antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Mineralstoffe ergänzt, Werte ausserhalb der Toleranz"]:::warn
+    warnCalc --> vorschau
+    vorschau -.->|"Schaltet «Expertenansicht» ein"| vorschauExpert[App zeigt alle Nährwerte im Vergleich]
+    vorschauExpert -.->|"Schaltet «88 % TS» ein"| vorschauTS[App zeigt den Vergleich bei 88 % TS]
+    vorschau -->|"Klickt «Verwerfen»"| liste
+    vorschau -->|"Klickt «Übernehmen»"| fertig([Komponenten und Mengen im Rezept gespeichert])
+
+    classDef warn fill:#FFE0C2,stroke:#FF9E42
+    classDef err fill:#FFCDC2,stroke:#FF7556

@@ -1,0 +1,21 @@
+%% title: Ergänzungsfutter berechnen
+%% desc: Zu eigenen Komponenten wird das Profil des passenden Ergänzungsfutters berechnet, um es bei einer Mühle zu bestellen. Das Ergänzungsfutter kommt nur per Klick, nie automatisch, in «Eigene Komponenten» und wird dann im Rezept referenziert. «Berechnung» ist die WebAssembly-Komponente: die App schickt Rezept und Menge und zeigt die Antwort als ok, Warnung oder Fehler.
+flowchart TD
+    start(["Klickt «Ergänzungsfutter berechnen» im Rezept"]) --> anteil["Gibt ein, wie viele kg Ergänzungsfutter ins Rezept kommen"]
+    anteil --> calc[[Berechnung]]
+    calc --> antwort{Antwort der Berechnung}
+    antwort -->|"Fehler"| fehlerCalc["Fehler aus der Berechnung, z.B. mit dieser Menge nicht erreichbar"]:::err
+    fehlerCalc --> anteil
+    antwort -->|"ok"| profil["App zeigt, welche Nährwerte das Ergänzungsfutter haben muss (Basis-Nährwerte)"]
+    antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Profil ausserhalb üblicher Werte"]:::warn
+    warnCalc --> profil
+    profil -.->|"Schaltet «Expertenansicht» ein"| profilExpert[App zeigt alle Nährwerte]
+    profilExpert -.->|"Schaltet «88 % TS» ein"| profilTS[App zeigt Profil bei 88 % TS]
+    profil --> speichern["Klickt «Zu eigenen Komponenten hinzufügen»"]
+    speichern --> gespeichert["App legt es in «Eigene Komponenten» ab, Herkunft Ergänzungsfutter"]
+    gespeichert --> referenz["Rezeptzeile verweist auf den Eintrag in «Eigene Komponenten»"]
+    referenz --> drucken["Klickt «Profil drucken» für die Mühle"]
+    drucken --> druckansicht(["App öffnet in einem neuen Tab eine Druckansicht für A4"])
+
+    classDef warn fill:#FFE0C2,stroke:#FF9E42
+    classDef err fill:#FFCDC2,stroke:#FF7556
