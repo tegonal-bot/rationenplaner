@@ -20,7 +20,7 @@
     "up": "yarn upgrade-interactive"
   },
   "dependencies": {
-    "mermaid": "12.3.0"
+    "mermaid": "12.4.0"
   },
   "devDependencies": {
     "eslint": "10.15.0",
