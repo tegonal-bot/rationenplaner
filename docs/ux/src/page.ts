@@ -53,10 +53,17 @@ const legendHtml = (d: Diagram, all: readonly Diagram[]): string => {
 export const navHtml = (all: readonly Diagram[]): string =>
 	all.map((d) => `<a href="#${d.id}">${esc(d.title)}</a>`).join('\n')
 
+const REPO = 'https://github.com/tegonal/rationenplaner/tree/main/docs'
+
+// The first diagram is the overview. Only the overview links to the decision directories.
+const decisionsHtml = `<p class="entscheide">Entscheide auf GitHub:
+<a href="${REPO}/architecture/09-architecture-decisions" target="_blank" rel="noopener">Architekturentscheide (ADR)</a>,
+<a href="${REPO}/requirements" target="_blank" rel="noopener">fachliche Entscheide (BDR)</a></p>`
+
 // A diagram section gets an empty chart container. main.ts fills it after Mermaid renders the SVG.
 export const sectionHtml = (d: Diagram, all: readonly Diagram[]): string => `<section id="${d.id}">
 <div class="intro">
-<div><h2>${esc(d.title)}</h2></div>
+<div><h2>${esc(d.title)}</h2>${d === all[0] ? decisionsHtml : ''}</div>
 ${legendHtml(d, all)}
 </div>
 <div class="chart" data-diagram="${d.id}"></div>
