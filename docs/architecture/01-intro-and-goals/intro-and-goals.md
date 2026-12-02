@@ -4,7 +4,7 @@
 
 Rationenplaner is a web application designed to support farmers in formulating and optimising feed rations for pigs.
 
-The application helps farmers combine different feed ingredients into nutritionally balanced recipes and calculate
+The application helps farmers combine different feed components into nutritionally balanced feed formula and calculate
 supplementary feed requirements. Its primary purpose is to simplify the process of feed formulation and support
 decisions regarding the nutritional composition of pig feed.
 
@@ -13,14 +13,14 @@ installation.
 
 The main requirements and capabilities are:
 
-- **Feed recipe formulation:** Enable farmers to put together recipes for pig feed using available feed ingredients.
-- **Nutritional optimisation:** Support the optimisation of feed recipes to achieve appropriate nutritional values.
-- **Supplementary feed calculation:** Calculate the required amount of supplementary feed based on the feed recipe.
+- **Feed formulation:** Enable farmers to put together feed formulas for pig feed using available feed components.
+- **Nutritional optimisation:** Support the optimisation of feed formulas to achieve appropriate nutritional values.
+- **Supplementary feed calculation:** Calculate the required amount of supplementary feed based on a feed formula.
 - **Accessibility:** Provide a web-based application that can be accessed without installation.
 
 The application is intended to make feed formulation more accessible and efficient, enabling farmers to make better use
 of their own farm-produced feed materials, as well as available side-streams and by-products. It supports them in
-combining locally available feed ingredients into nutritionally suitable pig feed rations, helping them make better use
+combining locally available feed components into nutritionally suitable pig feed rations, helping them make better use
 of existing resources, reduce food waste and promote a more sustainable use of materials available on their farms.
 
 ## 1.2 Quality Goals
@@ -30,7 +30,7 @@ architectural qualities that should guide implementation and further development
 
 | Priority | Quality Goal                | Motivation                                                                                                                                                                                                                                     |
 |----------|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1        | Usability                   | Farmers should be able to formulate and optimise feed recipes efficiently without requiring extensive technical knowledge (of Excel).                                                                                                          |
+| 1        | Usability                   | Farmers should be able to formulate and optimise feed formulas efficiently without requiring extensive technical knowledge (of Excel).                                                                                                          |
 | 2        | Correctness                 | Nutritional calculations and supplementary feed calculations must produce reliable and consistent results, as they directly influence feed formulation decisions.                                                                              |
 | 3        | Accessibility / Portability | The application should be easy to access through a web browser without requiring installation or complex setup procedures.                                                                                                                     |
 | 4        | Maintainability             | The software should remain understandable and straightforward to extend, fix and improve as requirements evolve.                                                                                                                               |
@@ -47,7 +47,7 @@ initial version and those who are relevant as well but rather for further develo
 
 | Stakeholder                                        | Expectations and Interests                                                                                                                                                                                                                                                                                                                                     |
 |----------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Farmers                                            | Want to formulate nutritionally balanced pig feed recipes, optimise ingredient combinations and calculate supplementary feed requirements.                                                                                                                                                                                                                     |
+| Farmers                                            | Want to formulate nutritionally balanced pig feed formula, optimise formula and calculate supplementary feed requirements.                                                                                                                                                                                                                     |
 | FiBL                                               | Responsible for the project and interested in providing a useful, maintainable and accessible application.                                                                                                                                                                                                                                                     |
 | Peter Stoll (Original Developer of the Excel Tool) | Developed an extended version of Agroscope's original Excel-based feed calculation tool + an optimisation and a pig feed analyser, which serve as the foundation for this project. Contributed these Excels to the project and is an important source of domain knowledge regarding feed formulation, calculation logic and the underlying nutritional models. |
 | Software developers and contributors               | Need a comprehensible codebase, clear requirements and a maintainable architecture to implement improvements and fix defects.                                                                                                                                                                                                                                  |

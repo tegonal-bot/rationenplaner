@@ -36,8 +36,8 @@ application logic in TypeScript.
 ## Context
 
 The Rationenplaner is a static web application without a backend (TC-01, TC-03). GitHub Pages hosts the files, and
-everything runs in the browser. The application has several screens: recipes, components, own components, optimisation
-and supplementary feed. Users switch between them and open several recipes in browser tabs (BDR 8), so each screen
+everything runs in the browser. The application has several screens: formulas, components, own components, optimisation
+and supplementary feed. Users switch between them and open several formulas in browser tabs (BDR 8), so each screen
 needs its own URL.
 
 The user interface needs accessible interactive components, translations and form handling. These come from libraries,
@@ -100,7 +100,7 @@ calculation engine.
 ### Positive
 
 - The application deploys as static files to GitHub Pages, without operational costs (OC-02).
-- Each screen has a URL, so users can bookmark a screen and open recipes in several tabs.
+- Each screen has a URL, so users can bookmark a screen and open formulas in several tabs.
 - The libraries in ADR-004 to ADR-006 provide React integrations (Base UI, react-i18next, `@conform-to/react`).
 - TypeScript checks the routes, the forms and the facade of the calculation engine at build time.
 

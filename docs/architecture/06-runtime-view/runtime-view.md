@@ -15,16 +15,16 @@ sequenceDiagram
 	SPA ->> SPA: Load reference data (feed components, pig profiles, recommendations)
 	SPA -->> User: Show application
 	SPA -) Browser: Load user data
-	Browser --) SPA: Recipes, custom feed components (or empty)
+	Browser --) SPA: Formulas, custom feed components (or empty)
 	SPA -->> User: Show data
 ```
 
-## 6.2 Recipe interactions
+## 6.2 Formula interactions
 
-Following we show the use case of a recipe being evaluated.
-This process is triggered when the user changes a recipe (e.g. adds a component, changes an amount etc.).
-The flow is the same for several processes involving a recipe or feed components (optimise a recipe, supplementary feed,
-search a match for a laboratory analysis result, pig feed label derivation etc.).
+Following we show the use case of a formula being evaluated.
+This process is triggered when the user changes a formula (e.g. adds a component, changes an amount etc.).
+The workflow is the same for several processes involving feed formulas or feed components (e.g. formula optimisation,
+supplementary feed formulation, matching laboratory analysis results, deriving pig feed labels, etc.).
 
 ```mermaid
 sequenceDiagram
@@ -34,10 +34,10 @@ sequenceDiagram
 	participant JsAdapter
 	participant Domain
 	participant Calculation Engine
-	User ->> Presentation: Change recipe
+	User ->> Presentation: Change formula
 	Presentation ->> Application: Input data
-	Application -) JsAdapter: evaluate(JsRecipe)
-	JsAdapter ->> Domain: evaluate(Recipe)
+	Application -) JsAdapter: evaluate(JsFormula)
+	JsAdapter ->> Domain: evaluate(Formula)
 	Domain ->> Domain: Input validation
 	Domain ->> Calculation Engine: Request evaluation
 	Calculation Engine -->> Domain: Nutritional values<br/> + deviations from recommendation

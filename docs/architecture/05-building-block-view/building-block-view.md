@@ -9,7 +9,7 @@ The Rationenplaner is a static single page application without authentication (a
 ```mermaid
 C4Context
 	title System Context - Rationenplaner
-	Person(user, "User", "Uses the Rationenplaner to formulate, evaluate and optimise pig feed recipes.")
+	Person(user, "User", "Uses the Rationenplaner to formulate, evaluate and optimise pig feed formulas.")
 	System(app, "Rationenplaner", "Static web application, contains the frontend, WebAssembly modules and master data.")
 	Rel(user, app, "Uses", "Web browser")
 ```
@@ -35,7 +35,7 @@ flowchart TB
 			Printing
 			Persistence
 			Presentation -->|" User input "| ApplicationLogic
-			ApplicationLogic -->|" Prints recipes "| Printing
+			ApplicationLogic -->|" Prints ration "| Printing
 			ApplicationLogic -->|" Loads / saves data "| Persistence
 			ApplicationLogic -->|" Provides data / results "| Presentation
 		end
@@ -66,7 +66,7 @@ Its responsibilities include:
 
 - Rendering the application interface.
 - Handling user interactions and collecting user input.
-- Displaying application data, including feed recipes and feed components.
+- Displaying application data, including feed formulas and feed components.
 - Presenting nutritional evaluations and optimisation results.
 - Displaying validation errors and application feedback.
 
@@ -84,20 +84,20 @@ Its responsibilities include:
 - Providing application operations to the Presentation component.
 - Coordinating application workflows and use cases.
 - Retrieving and managing application data through the appropriate components.
-- Invoking domain functionality for recipe validation, nutritional evaluation and optimisation.
-- Coordinating the loading and saving of recipes.
+- Invoking domain functionality for feed formula validation, nutritional evaluation and optimisation.
+- Coordinating the loading and saving of formulas.
 - Handling application-level errors and returning results to Presentation.
 
 Application Logic is independent of the presentation framework and does not implement domain-specific business rules.
 
 ### Printing
 
-The Printing component provides functionality for printing feed recipes.
+The Printing component provides functionality for printing feed formulas into rations.
 
 Its responsibilities include:
 
-- Preparing recipes for printing.
-- Rendering printable recipe layouts.
+- Preparing rations for printing.
+- Rendering printable ration layouts.
 - Invoking the browser's printing functionality.
 
 ### Persistence
@@ -118,9 +118,9 @@ The Domain component encapsulates the business rules and domain-specific functio
 
 Its responsibilities include:
 
-- Representing domain concepts such as feed recipes, feed components and pig profiles.
+- Representing domain concepts such as feed formulas, feed components and pig profiles.
 - Enforcing domain invariants and business rules.
-- Validating feed recipes against domain-specific constraints.
+- Validating feed formulas against domain-specific constraints.
 - Coordinating domain operations that require nutritional calculations or optimisation.
 - Interpreting and validating calculation results.
 
@@ -134,10 +134,10 @@ The Calculation Engine provides the specialised computational functionality requ
 
 Its responsibilities include:
 
-- Calculating nutritional values of feed recipes.
+- Calculating nutritional values of feed formulas.
 - Evaluating nutritional values against reference values and feeding recommendations.
 - Calculating supplementary feed requirements.
-- Optimising feed recipes based on nutritional requirements.
+- Optimising feed formulas based on nutritional requirements.
 - Identifying matching feed components based on laboratory analysis results.
 - Performing other computational operations required by the application.
 

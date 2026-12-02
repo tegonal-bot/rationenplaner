@@ -24,7 +24,7 @@ We will build forms with **Conform** (`@conform-to/react`) and validate input wi
 
 This includes, but is not limited to:
 
-- The forms for recipes, own components, lab analyses, prices and settings.
+- The forms for formulas, own components, lab analyses, prices and settings.
 - The validation of user input before it reaches the application logic or the calculation engine.
 - The validation of data read from browser storage (ADR-007) and from import files.
 - The TypeScript types of validated data, derived from the zod schemas.
@@ -70,7 +70,7 @@ immediate feedback and in the `clientAction` before the data is used.
 - `parseWithZod` converts the strings from `FormData` into numbers and dates according to the schema.
 - One zod schema validates form input, stored records and import files.
 - `z.infer` derives the TypeScript types from the schema, so no type is written twice.
-- Field lists (for example the components of a recipe) are built in.
+- Field lists (for example the components of a formula) are built in.
 - The team uses the library and knows how to set it up and use it.
 
 **Disadvantages:**

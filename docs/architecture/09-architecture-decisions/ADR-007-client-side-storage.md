@@ -23,7 +23,7 @@ We will store all user data in **IndexedDB**, and the application accesses it **
 
 This includes, but is not limited to:
 
-- Recipes, including their creation and change dates and the soft-delete flag.
+- Formulas, including their creation and change dates and the soft-delete flag.
 - Own components and component prices.
 - Favourites and application settings, for example the expert view.
 - The data that the export writes and the import replaces.
@@ -47,7 +47,7 @@ without interaction on that site. Risk R-01 covers the loss of user data through
 
 The decision is based on the following considerations:
 
-- **Structured records:** Recipes and components are objects with nested lists, read and written by key. This is the
+- **Structured records:** Feed Formulas and components are objects with nested lists, read and written by key. This is the
   main driver.
 - **Non-blocking access:** Reads and writes must not block the user interface.
 - **Browser support:** The storage must work in the latest Firefox, Chrome and Safari (TC-02).
@@ -68,7 +68,7 @@ the API easier to use.
 - Asynchronous, so it does not block the user interface.
 - A large quota per origin: each target browser allows a share of the disk size. Firefox, the smallest, allows 10 % of
   the disk, up to 10 GiB, in best-effort mode.
-- Object stores and indexes support lookups by key, for example a recipe or a component by its identifier.
+- Object stores and indexes support lookups by key, for example a formula or a component by its identifier.
 - Transactions keep related writes consistent, for example a full import.
 - Supported in all target browsers.
 

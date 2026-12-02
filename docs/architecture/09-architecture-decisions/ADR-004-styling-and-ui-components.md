@@ -28,7 +28,7 @@ This includes, but is not limited to:
 - Static components such as buttons, cards, badges, alerts, tables and form inputs (daisyUI classes).
 - Interactive components such as dialogs, popovers, menus, selects, comboboxes, tabs and tooltips (Base UI with
   Tailwind and daisyUI classes).
-- The print view of recipes and of the supplementary feed.
+- The print view of formulas and of the supplementary feed.
 
 ## Context
 
