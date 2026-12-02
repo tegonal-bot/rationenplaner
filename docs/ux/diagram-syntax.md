@@ -16,21 +16,14 @@ plain «?».
 
 ## Special comments in a diagram
 
-| Comment                             | Effect                                                                                                                                                       |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `%% title: <text>`                  | Title of the diagram and its tab                                                                                                                             |
-| `%% desc: <text>`                   | Subtitle under the title                                                                                                                                     |
-| `%% eckdaten: <label> \| <text>`    | One entry in the key-facts box under the title, for example target group or language and formats. One line per entry                                         |
-| `%% frage: <node-id> \| <question>` | Open question on a node. The node gets a yellow «?» at the top right. One line per question; a node can have several                                         |
-| `%% spaeter: <node-id>`             | Marks a node as moved to the end. The node gets a grey «später» that links to the tab «Später»                                                               |
-| `%% spaeter-ablauf: <text>`         | Marks the whole flow as moved to the end. A note shows under the title, and the tab is grey and dashed                                                       |
-| `%% gruppentitel: unten-links`      | Puts the subgraph titles at the bottom left instead of the top centre. The bottom-left corner must be free; if not, change the node order in the `.mmd` file |
-
-## Open questions
-
-All questions appear together in the tab «Offene Fragen» and as a tooltip on their node. Questions with the same
-text merge into one item. The items are numbered across all tabs (?1, ?2 …). Each «?» links to its item. The
-tab «Offene Fragen» is the last tab, and it appears only when open questions exist.
+| Comment                          | Effect                                                                                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `%% title: <text>`               | Title of the diagram and its tab                                                                                                                             |
+| `%% desc: <text>`                | Subtitle under the title                                                                                                                                     |
+| `%% eckdaten: <label> \| <text>` | One entry in the key-facts box under the title, for example target group or language and formats. One line per entry                                         |
+| `%% spaeter: <node-id>`          | Marks a node as moved to the end. The node gets a grey «später» that links to the tab «Später»                                                               |
+| `%% spaeter-ablauf: <text>`      | Marks the whole flow as moved to the end. A note shows under the title, and the tab is grey and dashed                                                       |
+| `%% gruppentitel: unten-links`   | Puts the subgraph titles at the bottom left instead of the top centre. The bottom-left corner must be free; if not, change the node order in the `.mmd` file |
 
 ## Conventions
 

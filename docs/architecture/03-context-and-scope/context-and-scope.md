@@ -123,6 +123,7 @@ The following are not part of the current system scope:
 - User accounts and authentication. The application can be used anonymously.
 - Server-side processing and central data storage. Users are responsible for managing their data through browser storage
   and import/export.
+- Merge capabilities for the import. An import will replace all existing user data.
 - Recipe version history: The application does not maintain historical versions of recipes or track changes over time.
   Users are responsible for manually exporting recipes if they wish to retain previous versions.
 - Automatic backup of user entered data.
@@ -161,6 +162,7 @@ The following are not part of the current system scope:
   does not provide veterinary or nutritional advice about their consequences.
 - Audit trail documenting the origin, modification history or verification status of individual feed components and
   their nutritional values.
+- Feeding plan, calculations for multiple animals.
 
 Potential future extensions, such as integration with updated Agroscope feed databases or additional functionality for
 agricultural education, advisory services and research, are not part of the current scope. Their implementation depends

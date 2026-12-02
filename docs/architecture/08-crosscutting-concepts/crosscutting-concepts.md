@@ -218,7 +218,8 @@ The following principles apply:
   also [ADR 001 Language convention](../09-architecture-decisions/ADR-001-language-convention.md).
 - User-facing text should be externalised from application logic wherever practical.
 - Translations should be managed consistently.
-- Units and numerical formatting are in de-CH only, **no internationalisation**
+- Units and numerical formatting are in de-CH only, **no internationalisation** , i.e. Numbers 1'234.5 (or 1234.5), 
+  date 30.11.2026, time 09:05 and 14:24, prices CHF 1'234.50,
 - Domain calculations must remain independent of the selected interface language.
 
 Rationenplaner supports English and German user interfaces. Adding further languages should primarily require extending
