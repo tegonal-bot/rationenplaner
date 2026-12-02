@@ -35,6 +35,13 @@ jobs:
       #gt-placeholder-install-dependencies-start
       - name: Install shfmt
         run: ./lib/tegonal-scripts/src/ci/install-shfmt.sh
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: true
+      - name: enable corepack
+        run: corepack enable
       #gt-placeholder-install-dependencies-end
 
       - name: Cleanup Sources

@@ -34,7 +34,8 @@ tab «Offene Fragen» is the last tab, and it appears only when open questions e
 
 ## Conventions
 
-- A blue box with a double border refers to another flow and is a link. `withLinks` in `src/diagram.ts` adds the link when the box
+- A blue box with a double border refers to another flow and is a link. `withLinks` in `src/diagram.ts` adds the link
+  when the box
   text contains the title of a flow.
 - Orange is a warning: the user can continue. Red is an error: the user must correct it.
 - A box describes what the user does («Klickt …», «Gibt … ein») or what the app shows.
