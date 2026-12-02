@@ -16,7 +16,7 @@ flowchart TD
 	home -->|" Wählt einen Bereich "| zuRezept
 	subgraph bereiche ["Bereiche der App"]
 		direction TB
-		zuRezept[[Rezept erstellen und bewerten]] ~~~ zuZubereiten[[Rezept zubereiten]] ~~~ zuKomp[[Komponenten und Favoriten]] ~~~ zuEigene[[Eigene Komponente erfassen]]
+		zuKomp[[Komponenten und Favoriten]] ~~~ zuEigene[[Eigene Komponente erfassen]] ~~~ zuRezept[[Rezept erstellen und bewerten]] ~~~ zuZubereiten[[Rezept zubereiten]]
 	end
 	home --> exp["Klickt «Exportieren»"]
 	exp --> datei([App lädt Datei herunter])

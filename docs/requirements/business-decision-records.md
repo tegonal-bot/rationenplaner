@@ -75,3 +75,31 @@
     voraussichtlich im Januar 2027. Tegonal rechnet mal damit, dass eine erste Version ohne diese Parameter live gehen
     wird.
 
+02.12.2026
+
+22. Was geschieht, wenn ein Nährwertparameter eines Rezepts eine Empfehlung unter- oder überschreitet? Wird ein Fehler
+    ausgegeben, welcher eine Korrektur bedingt oder nur eine Warnung => aktuell nur eine Warnung, die der Landwirt auch
+    ignorieren kann. Sprich er kann das Rezept trotzdem abspeichern und ausdrucken.
+
+23. Ob ein Benutzer Experte ist oder nicht wird global definiert und ist nicht pro Seite/View einstellbar. Denkbar wäre,
+    dass dies analog zur Sprache irgendwo im Footer/Header auswählbar ist oder aber in einem Bereich Einstellungen,
+    diese Entscheidung ist noch offen.
+
+24. Wir stellen keine Möglichkeit zur Verfügung, eine leere eigene Komponente anzulegen. Eine eigene Komponente basiert
+    immer auf bestehenden Daten (Laboranalyse, Futtermitteletikette oder bestehende Komponente kopieren). Sprich es gibt
+    keine Möglichkeit, dass der Landwirt eine eigene Komponente mit nur einem Namen anlegt und dann die Nährwerte selber
+    eingibt.
+
+25. Auch eigene Komponenten sind kopierbar.
+
+26. Der Preis der eingegebenen wird für eine (eigene) Komponente ist global und wird auf Rezept übertragen. Ändert der
+    Benutzer danach den Preis der Komponente, so wird der Preis im Rezept nicht automatisch angepasst. Dem Benutzer wird
+    eine Funktion zur Verfügung gestellt, um den Preis im Rezept auf den Preis der Komponente zu aktualisieren.
+
+27. Eigene Komponenten sind per Default nach der Erstellung als Favorit markiert (sprich hier opt-out im Gegensatz zu
+    opt-in wie bei den vordefinierten Komponenten).
+
+28. Laboranalyse: alle Komponenten mit einer Korrelation unter 90% werden nicht angezeigt (dieser Wert mag zu tief sein,
+    Anpassung nach Praxistests).
+
+

@@ -67,17 +67,17 @@ Reference data is provided as part of the application and includes (possibly not
 - Feeding recommendations
 - Calculation-related reference data.
 
-Reference data is maintained independently of individual user recipes. The architecture should allow reference data to
+Reference data is maintained independently of individual user formulas. The architecture should allow reference data to
 be maintained in a structured, data-driven format.
 
 Changes to reference data are distributed through application releases and might change a previous evaluation of a
-recipe.
+formula.
 
 ### User Data
 
 User data includes information created or modified by the application user, such as:
 
-- Feed recipes.
+- Feed formulas.
 - Custom feed components.
 - Component prices.
 - Other application-specific settings and data.
@@ -166,7 +166,7 @@ Examples include:
 - Feed component quantities must be valid numerical values.
 - Component prices must fulfil the applicable input constraints.
 - Nutritional values must use the expected units and representations.
-- Required recipe information must be present.
+- Required formula information must be present.
 - Imported data must conform to the expected data structure.
 
 ### Domain Validation
@@ -183,7 +183,7 @@ Examples include:
 ### Calculation Errors
 
 Calculation errors must be handled explicitly, i.e. failures must not silently produce results that could be
-interpreted as valid recipe evaluations/optimisation etc.
+interpreted as valid formula evaluations/optimisation etc.
 
 ### Error Presentation
 
@@ -218,7 +218,7 @@ The following principles apply:
   also [ADR 001 Language convention](../09-architecture-decisions/ADR-001-language-convention.md).
 - User-facing text should be externalised from application logic wherever practical.
 - Translations should be managed consistently.
-- Units and numerical formatting are in de-CH only, **no internationalisation** , i.e. Numbers 1'234.5 (or 1234.5), 
+- Units and numerical formatting are in de-CH only, **no internationalisation** , i.e. Numbers 1'234.5 (or 1234.5),
   date 30.11.2026, time 09:05 and 14:24, prices CHF 1'234.50,
 - Domain calculations must remain independent of the selected interface language.
 

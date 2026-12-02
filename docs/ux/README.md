@@ -49,6 +49,6 @@ The special comments in the diagrams (`%% title:`, `%% gruppentitel:`) are descr
 ## Related documents
 
 - [Business decision records](../requirements/business-decision-records.md): the numbered decisions that
-  the flows refer to. Decisions 18 and 19 are [obsolete](../requirements/obsolete-bdrs.md).
+  the flows refer to.
 - [Architecture documentation](../architecture/architecture.md), with the
   [glossary](../architecture/12-glossary/glossary.md).

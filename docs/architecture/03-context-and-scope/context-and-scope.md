@@ -10,7 +10,7 @@ systems (none so far), the technical interfaces and the boundaries of the system
 
 ## 3.1 Business Context
 
-Rationenplaner supports farmers in formulating, evaluating and optimising pig feed recipes.
+Rationenplaner supports farmers in formulating, evaluating and optimising pig feed formulas.
 
 The farmer interacts directly with Rationenplaner. The main information exchanged across the system boundary is shown
 below.
@@ -20,7 +20,7 @@ flowchart LR
 	Farmer["Farmer"]
 	RP["Rationenplaner"]
 	Farmer -->|" Selected feed components, Component prices, laboratory analysis results, pig feed label "| RP
-	RP -->|" Calculated nutritional parameters, Supplementary feed requirements, Optimised feed recipes, Matching feed components "| Farmer
+	RP -->|" Calculated nutritional parameters, Supplementary feed requirements, Optimised feed formulas, Matching feed components "| Farmer
 ```
 
 ### Business Interfaces
@@ -28,10 +28,10 @@ flowchart LR
 | Communication Partner | Input to Rationenplaner        | Output from Rationenplaner                                         |
 |-----------------------|--------------------------------|--------------------------------------------------------------------|
 | Farmer                | Selected Components + kg       | Nutritional analysis +  Supplementary feed requirements on request |
-| Farmer                | Selected Components + optimise | Optimised feed recipe + Nutritional analysis                       |
+| Farmer                | Selected Components + optimise | Optimised feed formula + Nutritional analysis                      |
 | Farmer                | Laboratory analysis results    | Matching feed components with completed nutritional values         |
 | Farmer                | Pig feed label                 | Reengineering the complete nutritional analysis                    |
-| Farmer                | Request to print Recipe        | Printable Recipe                                                   |
+| Farmer                | Request to print ration        | Printable ration                                                   |
 
 The Rationenplaner uses nutritional models and feed material information to perform its calculations. These are provided
 as part of the application and do not require communication with external agricultural information systems at runtime.
@@ -93,22 +93,22 @@ there is no central data storage or synchronisation between users or devices.
 
 Rationenplaner provides the following functionality:
 
-### Recipes
+### Feed Formulation
 
 - Select feed components from a predefined list.
 - Define custom feed components.
-- Combine feed components into feed recipes.
-- Calculate feed prices based on user-entered component prices.
-- Print a recipe
+- Combine feed components into feed formulas.
+- Calculate formula prices based on user-entered component prices.
+- Print a ration based on a feed formula
 
 ### Nutritional evaluation
 
-- Calculate nutritional values for feed recipes, covering currently 64 parameters and four pig feed profiles: piglet,
+- Calculate nutritional values for feed formulas, covering currently 64 parameters and four pig feed profiles: piglet,
   fattening, gestation and lactation feed.
 - Compare calculated values with reference values and predefined feeding recommendations and highlight value below or
   above recommended ranges.
 - Compare nutritional values based on a dry matter content of 88%.
-- Optimise feed recipes based on nutritional requirements and selected feed components.
+- Optimise feed formulas based on nutritional requirements and selected feed components.
 - Calculate the nutritional profile of an optimal supplementary feed for an existing feed mixture, for example, a
   mixture produced from farm-grown components.
 - Identify feed components that most likely match laboratory analysis results and complete their missing nutritional
@@ -124,8 +124,8 @@ The following are not part of the current system scope:
 - Server-side processing and central data storage. Users are responsible for managing their data through browser storage
   and import/export.
 - Merge capabilities for the import. An import will replace all existing user data.
-- Recipe version history: The application does not maintain historical versions of recipes or track changes over time.
-  Users are responsible for manually exporting recipes if they wish to retain previous versions.
+- Feed Formula version history: The application does not maintain historical versions of formulas or track changes over
+  time. Users are responsible for manually exporting formulas if they wish to retain previous versions.
 - Automatic backup of user entered data.
 - Automatic synchronisation of data across devices.
 - Automatic updates of feed databases from external systems.
@@ -151,10 +151,10 @@ The following are not part of the current system scope:
 - Accessibility: The application will not include specific adaptations to meet accessibility requirements or standards
   (e.g. WCAG or EN 301 549 (EU)). It will neither accommodate users with disabilities nor support usage scenarios
   outside a traditional desktop environment (e.g. operation while wearing gloves).
-- Backward compatibility and data migration: Changes to the data schema may render recipes
+- Backward compatibility and data migration: Changes to the data schema may render formulas
   created with previous versions unusable. No migration mechanisms are provided.
 - Notifications about changes to component data, nutritional algorithms or feed recommendations or the like.
-  Consequently, recalculating an existing recipe after an application update may produce different nutritional values
+  Consequently, recalculating an existing formula after an application update may produce different nutritional values
   than before, without explicitly notifying the user.
 - In-app release notes or notifications describing changes between application versions.
 - Explanations of the potential consequences of nutritional values outside recommended ranges (e.g. toxicity, poor fat
