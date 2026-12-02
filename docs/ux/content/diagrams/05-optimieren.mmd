@@ -1,32 +1,31 @@
 %% title: Rezept optimieren
 %% desc: Ausgangspunkt sind die ausgewählten Komponenten aus zwei Listen: «Komponenten» und «Eigene Komponenten»; der Filter «Nur Favoriten» hilft bei der Auswahl. Gesucht werden die Mengen mit der kleinsten gewichteten Abweichung von den Zielwerten, nicht die günstigste Mischung. Min und Max sind Anteile in % je Komponente, die die Optimierung einhält. Jede Komponente bringt Standardwerte mit; nur die Expertenansicht zeigt und ändert sie, und die App speichert geänderte Werte mit dem Rezept. «Berechnung» ist die WebAssembly-Komponente: die App schickt Auswahl und Grenzen und zeigt die Antwort als ok, Warnung oder Fehler.
 flowchart TD
-    start(["Klickt «Optimieren» im Rezept"]) --> auswahl["App zeigt zwei Listen: «Komponenten» und «Eigene Komponenten»; die des Rezepts sind ausgewählt"]
-    auswahl -.->|"Schaltet Filter «Nur Favoriten» ein"| filter[App zeigt nur Favoriten]
-    auswahl --> liste{Ändert Auswahl in welcher Liste?}
-    liste -->|"«Komponenten»"| ausKatalog[Wählt Komponenten aus «Komponenten» ab oder zu]
-    liste -->|"«Eigene Komponenten»"| ausEigene[Wählt Komponenten aus «Eigene Komponenten» ab oder zu]
-    ausKatalog --> genug{Mindestens eine Komponente gewählt?}
-    ausEigene --> genug
-    liste -->|"Keine Änderung"| genug
-    genug -->|"Nein"| fehlerAuswahl["Fehler: keine Komponente gewählt"]:::err
-    fehlerAuswahl --> liste
-    genug -->|"Ja"| rechnen["Klickt «Berechnen»"]
-    genug -.->|"Expertenansicht eingeschaltet"| grenzen["App zeigt Min und Max in % je Komponente (Standard oder im Rezept gespeichert); passt sie an"]
-    grenzen --> gueltig{Grenzen gültig?}
-    gueltig -->|"Nein"| fehlerGrenzen["Fehler: Grenzen widersprechen sich, z.B. Min über Max oder Summe der Min über 100 %"]:::err
-    fehlerGrenzen --> grenzen
-    gueltig -->|"Ja"| rechnen
-    rechnen --> calc[[Berechnung]]
-    calc --> antwort{Antwort der Berechnung}
-    antwort -->|"Fehler"| fehlerCalc["Fehler aus der Berechnung, z.B. keine Lösung; Komponenten anpassen, in der Expertenansicht auch Min und Max"]:::err
-    fehlerCalc --> liste
-    antwort -->|"ok"| vorschau[App zeigt neue Mengen in kg und % und Basis-Nährwerte neben den alten]
-    antwort -->|"Hinweis"| warnCalc["Warnung aus der Berechnung, z.B. Mineralstoffe ergänzt, Werte ausserhalb der Toleranz"]:::warn
-    warnCalc --> vorschau
-    vorschau -.->|"Expertenansicht eingeschaltet"| vorschauExpert["App zeigt alle Nährwerte im Vergleich, je in Frischsubstanz und bei 88 % TS"]
-    vorschau -->|"Klickt «Verwerfen»"| liste
-    vorschau -->|"Klickt «Übernehmen»"| fertig(["Komponenten, Mengen und geänderte Min und Max im Rezept gespeichert"])
-
-    classDef warn fill:#FFE0C2,stroke:#FF9E42
-    classDef err fill:#FFCDC2,stroke:#FF7556
+	start(["Klickt «Optimieren» im Rezept"]) --> auswahl["App zeigt zwei Listen: «Komponenten» und «Eigene Komponenten»; die des Rezepts sind ausgewählt"]
+	auswahl -.->|" Schaltet Filter «Nur Favoriten» ein "| filter[App zeigt nur Favoriten]
+	auswahl --> liste{Ändert Auswahl in welcher Liste?}
+	liste -->|" «Komponenten» "| ausKatalog["Wählt Komponenten aus «Komponenten» ab oder zu"]
+	liste -->|" «Eigene Komponenten» "| ausEigene["Wählt Komponenten aus «Eigene Komponenten» ab oder zu"]
+	ausKatalog --> genug{Mindestens eine Komponente gewählt?}
+	ausEigene --> genug
+	liste -->|" Keine Änderung "| genug
+	genug -->|" Nein "| fehlerAuswahl["Fehler: keine Komponente gewählt"]:::err
+	fehlerAuswahl --> liste
+	genug -->|" Ja "| rechnen["Klickt «Berechnen»"]
+	genug -.->|" Expertenansicht eingeschaltet "| grenzen["App zeigt Min und Max in % je Komponente (Standard oder im Rezept gespeichert); passt sie an"]
+	grenzen --> gueltig{Grenzen gültig?}
+	gueltig -->|" Nein "| fehlerGrenzen["Fehler: Grenzen widersprechen sich, z.B. Min über Max oder Summe der Min über 100 %"]:::err
+	fehlerGrenzen --> grenzen
+	gueltig -->|" Ja "| rechnen
+	rechnen --> calc[[Berechnung]]
+	calc --> antwort{Antwort der Berechnung}
+	antwort -->|" Fehler "| fehlerCalc["Fehler aus der Berechnung, z.B. keine Lösung; Komponenten anpassen, in der Expertenansicht auch Min und Max"]:::err
+	fehlerCalc --> liste
+	antwort -->|" ok "| vorschau[App zeigt neue Mengen in kg und % und Basis-Nährwerte neben den alten]
+	antwort -->|" Hinweis "| warnCalc["Warnung aus der Berechnung, z.B. Mineralstoffe ergänzt, Werte ausserhalb der Toleranz"]:::warn
+	warnCalc --> vorschau
+	vorschau -.->|" Expertenansicht eingeschaltet "| vorschauExpert["App zeigt alle Nährwerte im Vergleich, je in Frischsubstanz und bei 88 % TS"]
+	vorschau -->|" Klickt «Verwerfen» "| liste
+	vorschau -->|" Klickt «Übernehmen» "| fertig(["Komponenten, Mengen und geänderte Min und Max im Rezept gespeichert"])
+	classDef warn fill: #FFE0C2, stroke: #FF9E42
+	classDef err fill: #FFCDC2, stroke: #FF7556

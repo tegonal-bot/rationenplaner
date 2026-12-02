@@ -2,53 +2,47 @@
 %% desc: Von oben nach unten: was die App mitbringt, was der Betrieb eingibt, was gespeichert wird und was er erhält. Katalog, Tierprofile, Empfehlungen und Berechnung liefert die WebAssembly-Komponente; Katalog, Tierprofile und Empfehlungen sind Stammdaten, die FiBL ändern kann. Jede Nährwert-Anzeige hat eine Basis- und eine Expertenansicht; eine globale Einstellung schaltet die Expertenansicht ein. Sie zeigt neben jedem Wert in Frischsubstanz den Wert bei 88 % Trockensubstanz als Referenz.
 %% gruppentitel: unten-links
 flowchart TD
-    inImport["Eingabe, optional: Datei aus einem früheren Export; ersetzt alle gespeicherten Daten"]:::input
-    katalog("App, Stammdaten: Katalog mit rund 300 Futterkomponenten, je mit Standard für Min und Max in %"):::app
-    inFavorit["Eingabe, optional: «Favorit» als Filter, Preis"]:::input
-
-    inEigene["Eingabe: Name und Laboranalyse (nur Trockensubstanz oder fünf Rohnährstoffe; bezogen auf TS oder Frischsubstanz; Komponente als Referenz) oder Kopie einer Komponente; später auch Futteretikette"]:::input
-
-    inRezept["Eingabe: Name (optional), Tierprofil, Lebendgewicht; Komponenten aus beiden Listen, je Menge in kg; Aminosäuren-Niveau nur in der Expertenansicht"]:::input
-    subgraph gespeichert ["Im Browser gespeichert"]
-        komponenten["Liste «Komponenten»"]:::saved
-        eigene["Liste «Eigene Komponenten», fehlende Werte schätzt die App"]:::saved
-        rezept["Rezept"]:::saved
-    end
-    empfehlung("App, Stammdaten: Tierprofile mit Gewichtsbereich, Fütterungsempfehlung für diese Tiere"):::app
-    berechnung("App: Berechnung"):::app
-
-    naehrwerte["Nährwerte mit Bewertung: zu tief, ok, zu hoch"]:::out
-    kosten["Kosten pro 100 kg und pro Mischung, wenn Preise erfasst"]:::out
-    mischliste["Rezept zubereiten: kg und % pro Komponente für eine Zielmenge, nicht gespeichert; Druckansicht A4 im neuen Tab"]:::out
-
-    inOpt["Eingabe Optimieren: Auswahl aus beiden Listen; Min und Max in % je Komponente nur in der Expertenansicht"]:::input
-    vorschlag["Optimierte Mengen"]:::out
-    ergaenzung["Profil fürs Ergänzungsfutter, zum Bestellen; per Klick in «Eigene Komponenten» übernehmen"]:::out
-    export["Export-Datei mit allen gespeicherten Daten: Rezepte, Angaben zu «Komponenten», «Eigene Komponenten»; zum Sichern oder für ein anderes Gerät"]:::out
-
-    katalog --> komponenten
-    inFavorit --> komponenten
-    inEigene --> eigene
-    katalog -.->|"als Referenz"| eigene
-    komponenten --> rezept
-    eigene --> rezept
-    inRezept --> rezept
-    inRezept -->|"Tierprofil (mit Aminosäuren-Niveau), Gewicht"| empfehlung
-    rezept --> berechnung
-    empfehlung --> berechnung
-    berechnung --> naehrwerte
-    berechnung --> kosten
-    berechnung --> mischliste
-    naehrwerte ~~~ inOpt
-    kosten ~~~ ergaenzung
-    inOpt --> vorschlag
-    berechnung --> vorschlag
-    berechnung --> ergaenzung
-    vorschlag -.->|"übernehmen"| rezept
-    inImport -.->|"Importieren"| gespeichert
-    gespeichert -.->|"Exportieren"| export
-
-    classDef app fill:#F5F5F5,stroke:#B3B3B3
-    classDef input fill:#C2E5FF,stroke:#3DADFF
-    classDef saved fill:#FFFFFF,stroke:#666666
-    classDef out fill:#CDF4D3,stroke:#66D575
+	inImport["Eingabe, optional: Datei aus einem früheren Export; ersetzt alle gespeicherten Daten"]:::input
+	katalog("App, Stammdaten: Katalog mit rund 300 Futterkomponenten, je mit Standard für Min und Max in %"):::app
+	inFavorit["Eingabe, optional: «Favorit» als Filter, Preis"]:::input
+	inEigene["Eingabe: Name und Laboranalyse (nur Trockensubstanz oder fünf Rohnährstoffe; bezogen auf TS oder Frischsubstanz; Komponente als Referenz) oder Kopie einer Komponente; später auch Futteretikette"]:::input
+	inRezept["Eingabe: Name (optional), Tierprofil, Lebendgewicht; Komponenten aus beiden Listen, je Menge in kg; Aminosäuren-Niveau nur in der Expertenansicht"]:::input
+	subgraph gespeichert ["Im Browser gespeichert"]
+		komponenten["Liste «Komponenten»"]:::saved
+		eigene["Liste «Eigene Komponenten», fehlende Werte schätzt die App"]:::saved
+		rezept["Rezept"]:::saved
+	end
+	empfehlung("App, Stammdaten: Tierprofile mit Gewichtsbereich, Fütterungsempfehlung für diese Tiere"):::app
+	berechnung("App: Berechnung"):::app
+	naehrwerte["Nährwerte mit Bewertung: zu tief, ok, zu hoch"]:::out
+	kosten["Kosten pro 100 kg und pro Mischung, wenn Preise erfasst"]:::out
+	mischliste["Rezept zubereiten: kg und % pro Komponente für eine Zielmenge, nicht gespeichert; Druckansicht A4 im neuen Tab"]:::out
+	inOpt["Eingabe Optimieren: Auswahl aus beiden Listen; Min und Max in % je Komponente nur in der Expertenansicht"]:::input
+	vorschlag["Optimierte Mengen"]:::out
+	ergaenzung["Profil fürs Ergänzungsfutter, zum Bestellen; per Klick in «Eigene Komponenten» übernehmen"]:::out
+	export["Export-Datei mit allen gespeicherten Daten: Rezepte, Angaben zu «Komponenten», «Eigene Komponenten»; zum Sichern oder für ein anderes Gerät"]:::out
+	katalog --> komponenten
+	inFavorit --> komponenten
+	inEigene --> eigene
+	katalog -.->|" als Referenz "| eigene
+	komponenten --> rezept
+	eigene --> rezept
+	inRezept --> rezept
+	inRezept -->|" Tierprofil (mit Aminosäuren-Niveau), Gewicht "| empfehlung
+	rezept --> berechnung
+	empfehlung --> berechnung
+	berechnung --> naehrwerte
+	berechnung --> kosten
+	berechnung --> mischliste
+	naehrwerte ~~~ inOpt
+	kosten ~~~ ergaenzung
+	inOpt --> vorschlag
+	berechnung --> vorschlag
+	berechnung --> ergaenzung
+	vorschlag -.->|" übernehmen "| rezept
+	inImport -.->|" Importieren "| gespeichert
+	gespeichert -.->|" Exportieren "| export
+	classDef app fill: #F5F5F5, stroke: #B3B3B3
+	classDef input fill: #C2E5FF, stroke: #3DADFF
+	classDef saved fill: #FFFFFF, stroke: #666666
+	classDef out fill: #CDF4D3, stroke: #66D575
