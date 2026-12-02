@@ -11,8 +11,8 @@ flowchart TD
 	treffer -->|" Nein "| keine["Warnung: nichts gefunden, in «Eigene Komponenten» anlegen?"]:::warn
 	keine -.->|" Klickt «Eigene Komponente» "| eigene[[Eigene Komponente erfassen]]
 	treffer -->|" Ja "| wahl["Wählt Komponente aus «Komponenten»"]
-	wahl --> details[App zeigt Basis-Nährwerte]
-	details -.->|" Expertenansicht eingeschaltet "| detailsExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
+	wahl --> details[App zeigt Basis-Nährwertparameter]
+	details -.->|" Expertenansicht eingeschaltet "| detailsExpert["App zeigt alle Nährwertparameter, je in Frischsubstanz und bei 88 % TS"]
 	wahl -.->|" optional "| preis[Gibt Preis ein]
 	preis --> zahl{Gültige Zahl?}
 	zahl -->|" Nein "| fehlerPreis["Fehler: Preis ist keine gültige Zahl"]:::err

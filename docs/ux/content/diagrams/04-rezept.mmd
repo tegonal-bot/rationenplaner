@@ -1,20 +1,20 @@
 %% title: Rezept erstellen und bewerten
 %% desc: Die Tierprofile gehören zu den Stammdaten der Berechnung, je mit Gewichtsbereich und Aminosäuren-Niveau.
-%%  Die App zeigt die Profile so an, wie sie in den Stammdaten stehen; FiBL kann sie dort ändern und weitere ergänzen.
-%%  Die vier Profile im Ablauf sind die bisher vorgesehenen Standardprofile: Ferkel 8 bis 40 kg, Masttiere 8 bis 120 kg, trächtige Sauen und laktierende Sauen je 80 bis 300 kg.
-%%  Angaben: Tierprofil und Lebendgewicht, Komponenten mit Menge in kg, die App zeigt daneben den Anteil in %; das Aminosäuren-Niveau gehört zum Tierprofil und lässt sich nur in der Expertenansicht anzeigen oder ändern.
-%%  Komponenten kommen aus zwei Listen: «Komponenten» und «Eigene Komponenten»; «Favorit» ist optional und dient als Filter.
+%% 	Die App zeigt die Profile so an, wie sie in den Stammdaten stehen; FiBL kann sie dort ändern und weitere ergänzen.
+%%  Angaben: Tierprofil und Lebendgewicht, Komponenten mit Menge in kg, die App zeigt daneben den Anteil in %;
+%%  das Aminosäuren-Niveau gehört zum Tierprofil und lässt sich nur in der Expertenansicht anzeigen oder ändern.
+%%  Komponenten kommen aus zwei Listen: «Komponenten» und «Eigene Komponenten»;
+%%  «Nur Favorit» ist optional und dient als Filter.
 %%  Der Name ist optional; ohne Namen bildet die App ihn laufend aus Tierprofil, Gewicht und Datum der letzten Änderung.
 %%  Die Gesamtmenge ergibt sich aus den kg. Für den Mischwagen rechnet «Rezept zubereiten» das Rezept auf eine Zielmenge um, ohne es zu ändern.
 %%  Liegt eine Komponente über der Limite, die auch die Optimierung verwendet, zeigt die App eine Warnung.
-%%  Die App rechnet nach jeder Änderung neu; am Anfang, mit wenigen Komponenten, sind Warnungen und Fehler normal – man ergänzt Komponenten, passt Mengen an oder optimiert.
-%%  Preise sind optional; das Excel rechnet fehlende Preise ohne Hinweis als 0.
-%%  «Berechnung» ist die WebAssembly-Komponente: die App schickt das Rezept und zeigt die Antwort als ok, Warnung oder Fehler.
+%%  Die App rechnet nach jeder Änderung neu; am Anfang, mit wenigen Komponenten, sind Warnungen und Fehler normal –
+%%  man ergänzt Komponenten, passt Mengen an oder optimiert. Preise sind optional;
 %%  Jedes Rezept speichert Erstellungs- und Änderungsdatum; Löschen ist ein Soft Delete.
 flowchart TD
 	start(["Klickt «Neues Rezept»"]) --> basis["Gibt Name ein (optional; sonst bildet die App ihn aus Tierprofil, Gewicht und Änderungsdatum)"]
 	basis --> kategorie[Wählt ein Tierprofil]
-	stamm("App: Tierprofile aus den Stammdaten, je mit Gewichtsbereich und Aminosäuren-Niveau. Vorgesehene Standardprofile: Ferkel 8 bis 40 kg, Masttiere 8 bis 120 kg, trächtige Sauen und laktierende Sauen je 80 bis 300 kg. FiBL kann Profile und Bereiche in den Stammdaten ändern und ergänzen."):::app
+	stamm("App: Tierprofile aus den Stammdaten, je mit Gewichtsbereich und Aminosäuren-Niveau."):::app
 	stamm -.->|" Profile zur Auswahl "| kategorie
 	kategorie --> gewicht["Gibt Lebendgewicht ein, die App zeigt den Bereich des Profils"]
 	gewicht --> bereich{Im Bereich des Profils?}
@@ -39,10 +39,10 @@ flowchart TD
 	warnLimite --> calc
 	limite -->|" Nein "| calc[[Berechnung]]
 	calc --> antwort{Antwort der Berechnung}
-	antwort -->|" ok "| live["App zeigt Gesamtmenge, Anteile in % neben den kg, Basis-Nährwerte, Bewertung, Kosten"]
+	antwort -->|" ok "| live["App zeigt Gesamtmenge, Anteile in % neben den kg, Basis-Nährwertparameter, Bewertung, Kosten"]
 	antwort -->|" Hinweis "| warnCalc["Warnung aus der Berechnung, z.B. Wert knapp ausserhalb der Empfehlung"]:::warn
 	antwort -->|" Fehler "| fehlerCalc["Fehler aus der Berechnung, z.B. Wert deutlich unter der Empfehlung; mit wenigen Komponenten normal"]:::err
-	live -.->|" Expertenansicht eingeschaltet "| liveExpert["App zeigt alle Nährwerte mit Bewertung, je in Frischsubstanz und bei 88 % TS"]
+	live -.->|" Expertenansicht eingeschaltet "| liveExpert["App zeigt alle Nährwertparameter mit Bewertung, je in Frischsubstanz und bei 88 % TS"]
 	live -.->|" Klickt «Ergänzungsfutter berechnen» "| ergf[[Ergänzungsfutter berechnen]]
 	live --> wie{Wie weiter?}
 	warnCalc --> wie
@@ -51,7 +51,7 @@ flowchart TD
 	wie -->|" Passt Mengen an "| mengen
 	wie -->|" Klickt «Optimieren» "| opt[[Rezept optimieren]]
 	opt --> calc
-	wie -->|" Rezept ist fertig "| preisCheck{Alle Preise erfasst?}
+	wie -->|" Rezept ist fertig "| preisCheck{Keine Preise erfasst oder alle Preise erfasst?}
 	preisCheck -->|" Nein "| warnPreis["Warnung: Preise fehlen, Kosten unvollständig"]:::warn
 	preisCheck -->|" Ja "| fertig(["Klickt «Speichern»"])
 	warnPreis --> fertig

@@ -1,8 +1,9 @@
 %% title: Rezept optimieren
 %% desc: Ausgangspunkt sind die ausgewählten Komponenten aus zwei Listen: «Komponenten» und «Eigene Komponenten»;
-%%  der Filter «Nur Favoriten» hilft bei der Auswahl. Gesucht werden die Mengen mit der kleinsten gewichteten Abweichung von den Zielwerten, nicht die günstigste Mischung.
-%%  Min und Max sind Anteile in % je Komponente, die die Optimierung einhält. Jede Komponente bringt Standardwerte mit;
-%%  nur die Expertenansicht zeigt und ändert sie, und die App speichert geänderte Werte mit dem Rezept.
+%%  der Filter «Nur Favoriten» hilft bei der Auswahl.
+%%  Min und Max sind Anteile in % je Komponente, die die Optimierung einhält.
+%%  Jede Komponente bringt Standardwerte mit; nur die Expertenansicht zeigt und erlaubt sie zu ändern,
+%%  und die App speichert geänderte Werte mit dem Rezept.
 %%  «Berechnung» ist die WebAssembly-Komponente: die App schickt Auswahl und Grenzen und zeigt die Antwort als ok, Warnung oder Fehler.
 flowchart TD
 	start(["Klickt «Optimieren» im Rezept"]) --> auswahl["App zeigt zwei Listen: «Komponenten» und «Eigene Komponenten»; die des Rezepts sind ausgewählt"]
@@ -25,10 +26,10 @@ flowchart TD
 	calc --> antwort{Antwort der Berechnung}
 	antwort -->|" Fehler "| fehlerCalc["Fehler aus der Berechnung, z.B. keine Lösung; Komponenten anpassen, in der Expertenansicht auch Min und Max"]:::err
 	fehlerCalc --> liste
-	antwort -->|" ok "| vorschau[App zeigt neue Mengen in kg und % und Basis-Nährwerte neben den alten]
+	antwort -->|" ok "| vorschau[App zeigt neue Mengen in kg und % und Basis-Nährwertparameter neben den alten]
 	antwort -->|" Hinweis "| warnCalc["Warnung aus der Berechnung, z.B. Mineralstoffe ergänzt, Werte ausserhalb der Toleranz"]:::warn
 	warnCalc --> vorschau
-	vorschau -.->|" Expertenansicht eingeschaltet "| vorschauExpert["App zeigt alle Nährwerte im Vergleich, je in Frischsubstanz und bei 88 % TS"]
+	vorschau -.->|" Expertenansicht eingeschaltet "| vorschauExpert["App zeigt alle Nährwertparameter im Vergleich, je in Frischsubstanz und bei 88 % TS"]
 	vorschau -->|" Klickt «Verwerfen» "| liste
 	vorschau -->|" Klickt «Übernehmen» "| fertig(["Komponenten, Mengen und geänderte Min und Max im Rezept gespeichert"])
 	classDef warn fill: #FFE0C2, stroke: #FF9E42

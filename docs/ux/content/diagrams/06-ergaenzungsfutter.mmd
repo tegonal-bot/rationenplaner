@@ -1,6 +1,6 @@
 %% title: Ergänzungsfutter berechnen
-%% desc: Zu eigenen Komponenten wird das Profil des passenden Ergänzungsfutters berechnet, um es bei einer Mühle zu bestellen.
-%%  Das Ergänzungsfutter kommt nur per Klick, nie automatisch, in «Eigene Komponenten» und wird dann im Rezept referenziert.
+%% desc: Zu einem Rezepet wird ein passenden Ergänzungsfutters berechnet, um es bei einer Mühle zu bestellen.
+%%  Das Ergänzungsfutter wird nur per Klick, nie automatisch, in «Eigene Komponenten» gespeichert und wird dann im Rezept referenziert.
 %%  «Berechnung» ist die WebAssembly-Komponente: die App schickt Rezept und Menge und zeigt die Antwort als ok, Warnung oder Fehler.
 flowchart TD
 	start(["Klickt «Ergänzungsfutter berechnen» im Rezept"]) --> anteil["Gibt ein, wie viele kg Ergänzungsfutter ins Rezept kommen"]
@@ -8,10 +8,10 @@ flowchart TD
 	calc --> antwort{Antwort der Berechnung}
 	antwort -->|" Fehler "| fehlerCalc["Fehler aus der Berechnung, z.B. mit dieser Menge nicht erreichbar"]:::err
 	fehlerCalc --> anteil
-	antwort -->|" ok "| profil["App zeigt, welche Nährwerte das Ergänzungsfutter haben muss (Basis-Nährwerte)"]
+	antwort -->|" ok "| profil["App zeigt, welche Nährwertparameter das Ergänzungsfutter haben muss (Basis-Nährwerte)"]
 	antwort -->|" Hinweis "| warnCalc["Warnung aus der Berechnung, z.B. Profil ausserhalb üblicher Werte"]:::warn
 	warnCalc --> profil
-	profil -.->|" Expertenansicht eingeschaltet "| profilExpert["App zeigt alle Nährwerte, je in Frischsubstanz und bei 88 % TS"]
+	profil -.->|" Expertenansicht eingeschaltet "| profilExpert["App zeigt alle Nährwertparameter, je in Frischsubstanz und bei 88 % TS"]
 	profil --> speichern["Klickt «Zu eigenen Komponenten hinzufügen»"]
 	speichern --> gespeichert["App legt es in «Eigene Komponenten» ab, Herkunft Ergänzungsfutter"]
 	gespeichert --> referenz["Rezeptzeile verweist auf den Eintrag in «Eigene Komponenten»"]
