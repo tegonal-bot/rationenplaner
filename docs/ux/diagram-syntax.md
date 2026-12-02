@@ -5,31 +5,30 @@ content and the page labels stay German (ADR-001 permits German for UX flows).
 
 ## Files
 
-- `diagrams/*.mmd` – Mermaid sources, one file per diagram. The lines `%% title:` and `%% desc:` become the title
-  and the subtitle in the viewer. The first file (sorted by name) is the overview.
-- `definitionen.md` – content of the tab «Definitionen» (the second tab, after the overview).
-- `spaeter.md` – content of the tab «Später» (after the flows): items that moved to the end or are noted for later.
-
-The two Markdown files use simple Markdown only: `## Section`, `- Item`, `**bold**`. In `definitionen.md`,
-`[? Question]` becomes a numbered «?» and appears in the tab «Offene Fragen». `spaeter.md` shows it as a
-plain «?».
+`diagrams/*.mmd` holds the Mermaid sources, one file per diagram. Each diagram becomes one tab. The first file
+(sorted by name) is the overview.
 
 ## Special comments in a diagram
 
-| Comment                          | Effect                                                                                                                                                       |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `%% title: <text>`               | Title of the diagram and its tab                                                                                                                             |
-| `%% desc: <text>`                | Subtitle under the title                                                                                                                                     |
-| `%% eckdaten: <label> \| <text>` | One entry in the key-facts box under the title, for example target group or language and formats. One line per entry                                         |
-| `%% spaeter: <node-id>`          | Marks a node as moved to the end. The node gets a grey «später» that links to the tab «Später»                                                               |
-| `%% spaeter-ablauf: <text>`      | Marks the whole flow as moved to the end. A note shows under the title, and the tab is grey and dashed                                                       |
-| `%% gruppentitel: unten-links`   | Puts the subgraph titles at the bottom left instead of the top centre. The bottom-left corner must be free; if not, change the node order in the `.mmd` file |
+| Comment                        | Effect                                                                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `%% title: <text>`             | Title of the diagram and its tab                                                                                                                             |
+| `%% gruppentitel: unten-links` | Puts the subgraph titles at the bottom left instead of the top centre. The bottom-left corner must be free; if not, change the node order in the `.mmd` file |
+
+### Text over several lines
+
+Write a long `title` over several lines. Start each continuation line with `%%` and at least two spaces or tabs.
+The viewer joins the lines with one space.
+
+```text
+%% title: Rezept erstellen
+%%  und bewerten
+```
 
 ## Conventions
 
 - A blue box with a double border refers to another flow and is a link. `withLinks` in `src/diagram.ts` adds the link
-  when the box
-  text contains the title of a flow.
+  when the box text contains the title of a flow.
 - Orange is a warning: the user can continue. Red is an error: the user must correct it.
 - A box describes what the user does («Klickt …», «Gibt … ein») or what the app shows.
 

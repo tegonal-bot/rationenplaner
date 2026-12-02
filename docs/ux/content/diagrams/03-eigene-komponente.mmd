@@ -1,10 +1,4 @@
 %% title: Eigene Komponente erfassen
-%% desc: Bei der Laboranalyse gibt man an, ob sich die Werte auf die Trockensubstanz oder auf die Frischsubstanz beziehen.
-%%  Aus fünf Rohnährstoffen eruiert die App ähnliche Komponenten aus der Liste «Komponenten».
-%%  Bei der Auswahl übernimmt sie alle Nährwertparameter dieser Komponenten und rechnet gemäss TS um.
-%%  Neue eigene Komponenten landen in der Liste «Eigene Komponenten».
-%%  Berechnung» ist die WebAssembly-Komponente: die App schickt die Eingaben und zeigt die Antwort als ok, Warnung oder Fehler.
-%% spaeter: etikette
 flowchart TD
 	start(["Klickt «Eigene Komponente»"]) --> neu
 	neu(["Klickt «Komponente hinzufügen»"])
@@ -41,9 +35,27 @@ flowchart TD
 	warnEtikette --> anzeige
 	antwortEtikette -->|" Fehler "| fehlerEtikette["Fehler aus der Berechnung, z.B. keine Lösung gefunden"]:::err
 	fehlerEtikette --> etikette
+	herkunft -->|" Existierende Komponente "| tipptVorlage[Tippt den Namen einer Komponente]
+	tipptVorlage --> vorschlaegeVorlage["App zeigt Vorschläge getrennt nach Liste: «Komponenten» und «Eigene Komponenten»"]
+	vorschlaegeVorlage --> vorlage[Wählt eine Komponente als Vorlage]
+	vorlage --> uebernahme["App übernimmt alle Nährwerte der Vorlage; alle Werte sind bearbeitbar"]
+	uebernahme --> aendernVorlage[Ändert Werte]
+	aendernVorlage --> calcVorlage[[Berechnung]]
+	calcVorlage --> antwortVorlage{Antwort der Berechnung}
+	antwortVorlage -->|" ok "| anzeige
+	antwortVorlage -->|" Hinweis "| warnVorlage["Warnung aus der Berechnung, z.B. Wert ungewöhnlich hoch"]:::warn
+	warnVorlage --> anzeige
+	antwortVorlage -->|" Fehler "| fehlerVorlage["Fehler aus der Berechnung, z.B. Werte zusammen über 1000 g/kg TS"]:::err
+	fehlerVorlage --> aendernVorlage
 	herkunft -->|" Ergänzungsfutter "| ergf[["Wird im Rezept berechnet: Ergänzungsfutter berechnen"]]
 	anzeige -.->|" Expertenansicht eingeschaltet "| anzeigeExpert["App zeigt alle Nährwertparameter, je in Frischsubstanz und bei 88 % TS"]
 	anzeige --> pruefen[Prüft oder ändert Werte und gibt Namen ein]
-	pruefen --> speichern(["Klickt «Speichern», App legt sie in «Eigene Komponenten» ab"])
+	pruefen -.->|" optional "| preisEigene[Gibt Standardpreis pro kg ein]
+	preisEigene --> zahlEigene{Gültige Zahl?}
+	zahlEigene -->|" Nein "| fehlerPreisEigene["Fehler: Preis ist keine gültige Zahl"]:::err
+	fehlerPreisEigene --> preisEigene
+	zahlEigene -->|" Ja "| speichern
+	pruefen --> speichern(["Klickt «Speichern», App legt sie in «Eigene Komponenten» ab und markiert sie als «Favorit»"])
+	speichern -.-> keinFavorit["Entfernt die Markierung «Favorit»"]
 	classDef warn fill: #FFE0C2, stroke: #FF9E42
 	classDef err fill: #FFCDC2, stroke: #FF7556

@@ -11,3 +11,6 @@ node_modules
 !.yarn/sdks
 !.yarn/versions
 .pnp.*
+
+# Build output: run yarn build to write dist/index.html
+dist

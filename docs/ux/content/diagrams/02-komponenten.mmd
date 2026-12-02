@@ -1,9 +1,4 @@
 %% title: Komponenten und Favoriten
-%% desc: Der Katalog (rund 300 Komponenten) kommt aus der WebAssembly-Komponente;
-%%  «Favorit» ist optional und dient als Filter; jede Komponente ist in Rezepten wählbar.
-%%  Komponenten werden per Autovervollständigung über den Namen gewählt.
-%%  Jede Komponente lässt sich in «Eigene Komponenten» kopieren und dort anpassen.
-%%  Der Preis ist optional, wie im Excel.
 flowchart TD
 	start(["Klickt «Komponenten»"]) --> liste["App zeigt die Liste «Komponenten» (Katalog)"]
 	liste --> suche[Tippt den Namen]
@@ -13,7 +8,11 @@ flowchart TD
 	treffer -->|" Ja "| wahl["Wählt Komponente aus «Komponenten»"]
 	wahl --> details[App zeigt Basis-Nährwertparameter]
 	details -.->|" Expertenansicht eingeschaltet "| detailsExpert["App zeigt alle Nährwertparameter, je in Frischsubstanz und bei 88 % TS"]
-	wahl -.->|" optional "| preis[Gibt Preis ein]
+	details --> vollstaendig{Alle Nährwerte vorhanden?}
+	vollstaendig -->|" Nein "| hinweisWerte["Hinweis: Für diese Komponente fehlen einzelne Nährwerte"]:::warn
+	detailsExpert --> vollstaendigExpert{Alle Nährwerte vorhanden?}
+	vollstaendigExpert -->|" Nein "| fehlendeWerte["App markiert jeden fehlenden Nährwert in der Liste"]:::warn
+	wahl -.->|" optional "| preis[Gibt Standardpreis pro kg ein]
 	preis --> zahl{Gültige Zahl?}
 	zahl -->|" Nein "| fehlerPreis["Fehler: Preis ist keine gültige Zahl"]:::err
 	fehlerPreis --> preis
@@ -21,6 +20,6 @@ flowchart TD
 	wahl -.->|" optional "| lager["Markiert Komponente als «Favorit»"]
 	lager --> fertig(["Komponente erscheint im Filter «Nur Favoriten»"])
 	wahl -.->|" optional "| kopieren["Klickt «Kopieren»"]
-	kopieren --> kopie(["App legt eine Kopie in «Eigene Komponenten» an, Werte anpassbar"])
+	kopieren --> kopie(["App legt eine Kopie in «Eigene Komponenten» an und markiert sie als «Favorit», Werte anpassbar"])
 	classDef warn fill: #FFE0C2, stroke: #FF9E42
 	classDef err fill: #FFCDC2, stroke: #FF7556

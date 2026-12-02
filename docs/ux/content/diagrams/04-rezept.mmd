@@ -1,16 +1,4 @@
 %% title: Rezept erstellen und bewerten
-%% desc: Die Tierprofile gehören zu den Stammdaten der Berechnung, je mit Gewichtsbereich und Aminosäuren-Niveau.
-%% 	Die App zeigt die Profile so an, wie sie in den Stammdaten stehen; FiBL kann sie dort ändern und weitere ergänzen.
-%%  Angaben: Tierprofil und Lebendgewicht, Komponenten mit Menge in kg, die App zeigt daneben den Anteil in %;
-%%  das Aminosäuren-Niveau gehört zum Tierprofil und lässt sich nur in der Expertenansicht anzeigen oder ändern.
-%%  Komponenten kommen aus zwei Listen: «Komponenten» und «Eigene Komponenten»;
-%%  «Nur Favorit» ist optional und dient als Filter.
-%%  Der Name ist optional; ohne Namen bildet die App ihn laufend aus Tierprofil, Gewicht und Datum der letzten Änderung.
-%%  Die Gesamtmenge ergibt sich aus den kg. Für den Mischwagen rechnet «Rezept zubereiten» das Rezept auf eine Zielmenge um, ohne es zu ändern.
-%%  Liegt eine Komponente über der Limite, die auch die Optimierung verwendet, zeigt die App eine Warnung.
-%%  Die App rechnet nach jeder Änderung neu; am Anfang, mit wenigen Komponenten, sind Warnungen und Fehler normal –
-%%  man ergänzt Komponenten, passt Mengen an oder optimiert. Preise sind optional;
-%%  Jedes Rezept speichert Erstellungs- und Änderungsdatum; Löschen ist ein Soft Delete.
 flowchart TD
 	start(["Klickt «Neues Rezept»"]) --> basis["Gibt Name ein (optional; sonst bildet die App ihn aus Tierprofil, Gewicht und Änderungsdatum)"]
 	basis --> kategorie[Wählt ein Tierprofil]
@@ -29,8 +17,24 @@ flowchart TD
 	vorschlaege --> liste{Wählt aus welcher Liste?}
 	liste -->|" «Komponenten» "| ausKatalog["Wählt Komponente aus «Komponenten»"]
 	liste -->|" «Eigene Komponenten» "| ausEigene["Wählt Komponente aus «Eigene Komponenten»"]
-	ausKatalog --> mengen[Gibt Menge in kg ein]
-	ausEigene --> mengen
+	ausKatalog --> standard{Standardpreis vorhanden?}
+	ausEigene --> standard
+	standard -->|" Ja "| preisUebernahme["App übernimmt den Standardpreis pro kg ins Rezept"]
+	standard -->|" Nein "| ohnePreis[App lässt den Preis leer]
+	preisInfo("App: Das Rezept speichert jede Komponente mit ihrem Preis. Eine spätere Änderung des Standardpreises ändert das Rezept nicht."):::app
+	preisInfo -.- preisUebernahme
+	preisUebernahme -.->|" optional, ändert "| preisRezept[Gibt Preis pro kg für dieses Rezept ein]
+	ohnePreis -.->|" optional "| preisNeu["Gibt Preis pro kg ein, App speichert ihn auch als Standardpreis der Komponente"]
+	preisNeu --> zahlNeu{Gültige Zahl?}
+	zahlNeu -->|" Nein "| fehlerPreisNeu["Fehler: Preis ist keine gültige Zahl"]:::err
+	fehlerPreisNeu --> preisNeu
+	zahlNeu -->|" Ja "| mengen
+	preisRezept --> zahlRezept{Gültige Zahl?}
+	zahlRezept -->|" Nein "| fehlerPreisRezept["Fehler: Preis ist keine gültige Zahl"]:::err
+	fehlerPreisRezept --> preisRezept
+	zahlRezept -->|" Ja "| mengen
+	preisUebernahme --> mengen[Gibt Menge in kg ein]
+	ohnePreis --> mengen
 	mengen --> gueltig{Gültige Menge?}
 	gueltig -->|" Nein "| fehlerMenge["Fehler: Menge ist keine gültige Zahl"]:::err
 	fehlerMenge --> mengen
@@ -51,6 +55,8 @@ flowchart TD
 	wie -->|" Passt Mengen an "| mengen
 	wie -->|" Klickt «Optimieren» "| opt[[Rezept optimieren]]
 	opt --> calc
+	wie -->|" Übernimmt neue Standardpreise "| aktualisieren["Klickt «Preise aktualisieren», App ersetzt die Preise im Rezept durch die aktuellen Standardpreise"]
+	aktualisieren --> calc
 	wie -->|" Rezept ist fertig "| preisCheck{Keine Preise erfasst oder alle Preise erfasst?}
 	preisCheck -->|" Nein "| warnPreis["Warnung: Preise fehlen, Kosten unvollständig"]:::warn
 	preisCheck -->|" Ja "| fertig(["Klickt «Speichern»"])
