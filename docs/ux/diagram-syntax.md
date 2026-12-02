@@ -17,7 +17,7 @@ plain «?».
 ## Special comments in a diagram
 
 | Comment                             | Effect                                                                                                                                                       |
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `%% title: <text>`                  | Title of the diagram and its tab                                                                                                                             |
 | `%% desc: <text>`                   | Subtitle under the title                                                                                                                                     |
 | `%% eckdaten: <label> \| <text>`    | One entry in the key-facts box under the title, for example target group or language and formats. One line per entry                                         |

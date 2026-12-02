@@ -4,5 +4,4 @@ node_modules
 .yarn
 yarn.lock
 dist
-# The viewer parses these files with its own simple Markdown rules.
-content
+

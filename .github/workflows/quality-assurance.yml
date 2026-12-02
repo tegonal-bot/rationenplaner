@@ -22,5 +22,13 @@ jobs:
         run: ./lib/tegonal-scripts/src/ci/install-shellcheck.sh
       - name: install shfmt
         run: ./lib/tegonal-scripts/src/ci/install-shfmt.sh
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: true
+      - name: enable corepack
+        run: corepack enable
+
       - name: before-pr.sh
         run: ./scripts/before-pr.sh
