@@ -1,5 +1,7 @@
 %% title: Ergänzungsfutter berechnen
-%% desc: Zu eigenen Komponenten wird das Profil des passenden Ergänzungsfutters berechnet, um es bei einer Mühle zu bestellen. Das Ergänzungsfutter kommt nur per Klick, nie automatisch, in «Eigene Komponenten» und wird dann im Rezept referenziert. «Berechnung» ist die WebAssembly-Komponente: die App schickt Rezept und Menge und zeigt die Antwort als ok, Warnung oder Fehler.
+%% desc: Zu eigenen Komponenten wird das Profil des passenden Ergänzungsfutters berechnet, um es bei einer Mühle zu bestellen.
+%%  Das Ergänzungsfutter kommt nur per Klick, nie automatisch, in «Eigene Komponenten» und wird dann im Rezept referenziert.
+%%  «Berechnung» ist die WebAssembly-Komponente: die App schickt Rezept und Menge und zeigt die Antwort als ok, Warnung oder Fehler.
 flowchart TD
 	start(["Klickt «Ergänzungsfutter berechnen» im Rezept"]) --> anteil["Gibt ein, wie viele kg Ergänzungsfutter ins Rezept kommen"]
 	anteil --> calc[[Berechnung]]
