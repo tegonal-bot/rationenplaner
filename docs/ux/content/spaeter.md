@@ -8,7 +8,7 @@
 ## Ans Ende verschoben
 
 - **Futteretikette:** eigene Komponente aus einer Futteretikette erfassen. Ohne diese Funktion lässt sich zugekauftes
- Futter nicht als eigene Komponente erfassen.
+  Futter nicht als eigene Komponente erfassen.
 
 ## Für später vorgemerkt
 
