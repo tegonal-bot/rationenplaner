@@ -1,5 +1,9 @@
 %% title: Rezept optimieren
-%% desc: Ausgangspunkt sind die ausgewählten Komponenten aus zwei Listen: «Komponenten» und «Eigene Komponenten»; der Filter «Nur Favoriten» hilft bei der Auswahl. Gesucht werden die Mengen mit der kleinsten gewichteten Abweichung von den Zielwerten, nicht die günstigste Mischung. Min und Max sind Anteile in % je Komponente, die die Optimierung einhält. Jede Komponente bringt Standardwerte mit; nur die Expertenansicht zeigt und ändert sie, und die App speichert geänderte Werte mit dem Rezept. «Berechnung» ist die WebAssembly-Komponente: die App schickt Auswahl und Grenzen und zeigt die Antwort als ok, Warnung oder Fehler.
+%% desc: Ausgangspunkt sind die ausgewählten Komponenten aus zwei Listen: «Komponenten» und «Eigene Komponenten»;
+%%  der Filter «Nur Favoriten» hilft bei der Auswahl. Gesucht werden die Mengen mit der kleinsten gewichteten Abweichung von den Zielwerten, nicht die günstigste Mischung.
+%%  Min und Max sind Anteile in % je Komponente, die die Optimierung einhält. Jede Komponente bringt Standardwerte mit;
+%%  nur die Expertenansicht zeigt und ändert sie, und die App speichert geänderte Werte mit dem Rezept.
+%%  «Berechnung» ist die WebAssembly-Komponente: die App schickt Auswahl und Grenzen und zeigt die Antwort als ok, Warnung oder Fehler.
 flowchart TD
 	start(["Klickt «Optimieren» im Rezept"]) --> auswahl["App zeigt zwei Listen: «Komponenten» und «Eigene Komponenten»; die des Rezepts sind ausgewählt"]
 	auswahl -.->|" Schaltet Filter «Nur Favoriten» ein "| filter[App zeigt nur Favoriten]

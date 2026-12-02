@@ -12,9 +12,19 @@ interface NodeQuestions {
 	qs: string[]
 }
 
-// The function returns the value of a "%% <key>: <value>" comment line, or '' when the line is missing.
-export const meta = (text: string, key: string): string =>
-	text.match(new RegExp(String.raw`^%%\s*${key}:\s*(.+)$`, 'm'))?.[1]?.trim() ?? ''
+const escapeRegExp = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+// Returns the value of a "%% <key>: <value>" comment line, or '' when the line is missing.
+// The value may continue on following lines that start with "%%" plus at least two
+// spaces/tabs; the lines are joined with a single space.
+export const meta = (text: string, key: string): string => {
+	const pattern = new RegExp(String.raw`^%%[ \t]*${escapeRegExp(key)}:[ \t]*(.+(?:\r?\n%%[ \t]{2,}\S.*)*)`, 'm')
+	return (
+		text
+			.match(pattern)?.[1]
+			?.replaceAll(/\r?\n%%[ \t]*/g, ' ')
+			.trim() ?? ''
+	)
+}
 
 export const toDiagram = (file: string, text: string): Diagram => {
 	const id = file.replace(/\.mmd$/, '')
