@@ -1,7 +1,4 @@
 %% title: Ergänzungsfutter berechnen
-%% desc: Zu einem Rezepet wird ein passenden Ergänzungsfutters berechnet, um es bei einer Mühle zu bestellen.
-%%  Das Ergänzungsfutter wird nur per Klick, nie automatisch, in «Eigene Komponenten» gespeichert und wird dann im Rezept referenziert.
-%%  «Berechnung» ist die WebAssembly-Komponente: die App schickt Rezept und Menge und zeigt die Antwort als ok, Warnung oder Fehler.
 flowchart TD
 	start(["Klickt «Ergänzungsfutter berechnen» im Rezept"]) --> anteil["Gibt ein, wie viele kg Ergänzungsfutter ins Rezept kommen"]
 	anteil --> calc[[Berechnung]]
@@ -13,7 +10,7 @@ flowchart TD
 	warnCalc --> profil
 	profil -.->|" Expertenansicht eingeschaltet "| profilExpert["App zeigt alle Nährwertparameter, je in Frischsubstanz und bei 88 % TS"]
 	profil --> speichern["Klickt «Zu eigenen Komponenten hinzufügen»"]
-	speichern --> gespeichert["App legt es in «Eigene Komponenten» ab, Herkunft Ergänzungsfutter"]
+	speichern --> gespeichert["App legt es in «Eigene Komponenten» ab, Herkunft Ergänzungsfutter, als «Favorit» markiert"]
 	gespeichert --> referenz["Rezeptzeile verweist auf den Eintrag in «Eigene Komponenten»"]
 	referenz --> drucken["Klickt «Profil drucken» für die Mühle"]
 	drucken --> druckansicht(["App öffnet in einem neuen Tab eine Druckansicht für A4"])

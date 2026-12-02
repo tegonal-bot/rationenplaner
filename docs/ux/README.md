@@ -1,8 +1,9 @@
 # UX flows
 
 The UX flows of the Rationenplaner are Mermaid diagrams. A small Vite and TypeScript app shows them as one page
-with tabs. The build writes a self-contained `dist/index.html`. It opens from disk without a server, and other
-documentation can link to it: [dist/index.html](dist/index.html).
+with tabs. The build writes one `dist/index.html` file of about 25 KB. The page loads Mermaid from the jsDelivr CDN
+at the version that `package.json` pins, so it needs a network connection. Git ignores `dist/`, so run `yarn build`
+to get the page.
 
 ## Requirements
 
@@ -30,20 +31,20 @@ scratch; `./install.sh --help` explains them.
 ## Change a flow
 
 1. Run `yarn dev`.
-2. Edit a diagram in `content/diagrams/*.mmd`, or a text page in `content/`: `definitionen.md` or `spaeter.md`.
-3. Run `yarn build`.
-4. Commit the content files and `dist/index.html` together.
+2. Edit a diagram in `content/diagrams/*.mmd`.
+3. Run `yarn check`.
+4. Commit the content files.
 
-The special comments in the diagrams (`%% title:`, `%% frage:`, `%% spaeter:` …) are described in
+The special comments in the diagrams (`%% title:`, `%% gruppentitel:`) are described in
 [diagram-syntax.md](diagram-syntax.md).
 
 ## Structure
 
-| Path              | Content                                                                |
-| ----------------- | ---------------------------------------------------------------------- |
-| `content/`        | The flows and text pages, in German                                    |
-| `src/`            | The viewer: content loader, Mermaid rendering, markers, tabs           |
-| `dist/index.html` | The built page. It is committed so that other documents can link to it |
+| Path              | Content                                                     |
+| ----------------- | ----------------------------------------------------------- |
+| `content/`        | The flows, in German                                        |
+| `src/`            | The viewer: content loader, Mermaid rendering, legend, tabs |
+| `dist/index.html` | The built page. Git ignores it                              |
 
 ## Related documents
 

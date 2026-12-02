@@ -1,6 +1,4 @@
 %% title: Einstieg und Daten
-%% desc: Keine Benutzerkonten: Daten bleiben im Browser und wandern per Export/Import auf andere Geräte.
-%%  Beim ersten Besuch zeigt die App eine kurze Einführung. Die App ist mehrsprachig.
 flowchart TD
 	start([Öffnet die App]) --> daten{Daten im Browser?}
 	daten -->|" Ja "| home["App zeigt Startseite: Rezepte mit Änderungsdatum, «Rezept zubereiten», «Komponenten», «Eigene Komponenten»"]
@@ -22,5 +20,8 @@ flowchart TD
 	end
 	home --> exp["Klickt «Exportieren»"]
 	exp --> datei([App lädt Datei herunter])
+	home --> dauerhaft{Speichert der Browser dauerhaft?}
+	dauerhaft -->|" Nein "| erinnerung["Warnung nach jeder Änderung: Der Browser kann die Daten löschen. Letzter Export am …, jetzt exportieren"]:::warn
+	erinnerung --> exp
 	classDef warn fill: #FFE0C2, stroke: #FF9E42
 	classDef err fill: #FFCDC2, stroke: #FF7556

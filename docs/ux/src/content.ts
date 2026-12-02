@@ -6,11 +6,6 @@ const diagramSources = import.meta.glob<string>('../content/diagrams/*.mmd', {
 	import: 'default',
 	query: '?raw',
 })
-const markdownSources = import.meta.glob<string>('../content/*.md', {
-	eager: true,
-	import: 'default',
-	query: '?raw',
-})
 
 const fileName = (path: string): string => path.slice(path.lastIndexOf('/') + 1)
 
@@ -18,5 +13,3 @@ const fileName = (path: string): string => path.slice(path.lastIndexOf('/') + 1)
 export const diagrams: Diagram[] = Object.keys(diagramSources)
 	.toSorted((a, b) => a.localeCompare(b))
 	.map((path) => toDiagram(fileName(path), diagramSources[path] ?? ''))
-
-export const markdown = (name: string): string | undefined => markdownSources[`../content/${name}`]
