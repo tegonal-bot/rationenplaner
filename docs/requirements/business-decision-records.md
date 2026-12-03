@@ -79,11 +79,11 @@
 
 22. Was geschieht, wenn ein Nährwertparameter eines Rezepts eine Empfehlung unter- oder überschreitet? Wird ein Fehler
     ausgegeben, welcher eine Korrektur bedingt oder nur eine Warnung => aktuell nur eine Warnung, die der Landwirt auch
-    ignorieren kann. Sprich er kann das Rezept trotzdem abspeichern und ausdrucken.
+    ignorieren kann. Sprich er kann das Rezept z.B. trotzdem abspeichern und ausdrucken.
 
 23. Ob ein Benutzer Experte ist oder nicht wird global definiert und ist nicht pro Seite/View einstellbar. Denkbar wäre,
-    dass dies analog zur Sprache irgendwo im Footer/Header auswählbar ist oder aber in einem Bereich Einstellungen,
-    diese Entscheidung ist noch offen.
+    dass dies analog zur Sprache irgendwo im Footer/Header auswählbar ist oder alternativ in Einstellungen. Diese
+    Entscheidung ist noch offen.
 
 24. Wir stellen keine Möglichkeit zur Verfügung, eine leere eigene Komponente anzulegen. Eine eigene Komponente basiert
     immer auf bestehenden Daten (Laboranalyse, Futtermitteletikette oder bestehende Komponente kopieren). Sprich es gibt
